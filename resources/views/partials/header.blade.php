@@ -8,7 +8,7 @@
 @endphp
 
 <header class="relative z-20 border-b border-slate-200/80 bg-white">
-    <div class="mx-auto flex h-[88px] max-w-[1240px] items-center justify-between px-5 sm:px-8">
+    <div class="mx-auto flex h-22 max-w-310 items-center justify-between px-5 sm:px-8">
         <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="Acuicompani, inicio">
             <span class="text-[#e5322d]">
                 <x-fish-mark />
@@ -28,7 +28,7 @@
                 @foreach ($navItems as $item)
                     <li>
                         <a href="{{ $item['href'] }}"
-                           class="relative py-3 text-[0.72rem] font-semibold tracking-[0.18em] transition-colors hover:text-[#e5322d] {{ $item['active'] ? 'text-[#e5322d] after:absolute after:right-0 after:bottom-1 after:left-0 after:h-0.5 after:bg-[#e5322d]' : 'text-[#243c78]' }}">
+                            class="relative py-3 text-[0.72rem] font-semibold tracking-[0.18em] transition-colors hover:text-[#e5322d] {{ $item['active'] ? 'text-[#e5322d] after:absolute after:right-0 after:bottom-1 after:left-0 after:h-0.5 after:bg-[#e5322d]' : 'text-[#243c78]' }}">
                             {{ $item['label'] }}
                         </a>
                     </li>
@@ -37,14 +37,14 @@
         </nav>
 
         <a href="mailto:acuicompani@gmail.com"
-           class="hidden items-center gap-2 rounded-full border border-[#243c78]/20 px-5 py-2.5 text-[0.68rem] font-semibold tracking-[0.14em] text-[#243c78] transition-colors hover:border-[#243c78] lg:flex">
+            class="hidden items-center gap-2 rounded-full border border-[#243c78]/20 px-5 py-2.5 text-[0.68rem] font-semibold tracking-[0.14em] text-[#243c78] transition-colors hover:border-[#243c78] lg:flex">
             HABLEMOS
             <x-arrow-icon />
         </a>
 
         <a href="{{ url('/') }}#contacto"
-           class="grid h-11 w-11 place-items-center rounded-full bg-[#243c78] text-white md:hidden"
-           aria-label="Ir a contacto">
+            class="grid h-11 w-11 place-items-center rounded-full bg-[#243c78] text-white md:hidden"
+            aria-label="Ir a contacto">
             <span class="flex flex-col gap-1">
                 <span class="h-0.5 w-5 bg-current"></span>
                 <span class="h-0.5 w-5 bg-current"></span>

@@ -6,9 +6,13 @@
     <title>@yield('title', 'Acuicompani S.A.S')</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="min-h-screen bg-[#f6f8fa] text-[#172443]">
+<body class="flex min-h-screen flex-col bg-[#f6f8fa] text-[#172443]">
     @include('partials.header')
 
-    @yield('content')
+    <main class="flex-1">
+        @yield('content')
+    </main>
+
+    @include('partials.footer')
 </body>
 </html>
