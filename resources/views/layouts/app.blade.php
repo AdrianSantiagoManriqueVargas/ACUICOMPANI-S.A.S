@@ -7,6 +7,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="min-h-screen bg-[#f6f8fa] text-[#172443]">
+    @include('partials.header')
+
     @yield('content')
 </body>
 </html>
