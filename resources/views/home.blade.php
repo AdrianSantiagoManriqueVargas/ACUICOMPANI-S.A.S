@@ -56,4 +56,57 @@
             </div>
         </div>
     </section>
+
+    {{-- Soluciones --}}
+    @php
+        $soluciones = [
+            ['titulo' => 'Tanques y reservorios', 'descripcion' => 'Soluciones de almacenamiento de agua.', 'imagen' => 'solucion-tanques.jpg', 'alt' => 'Tanques circulares para almacenamiento y manejo de agua'],
+            ['titulo' => 'Alevinos', 'descripcion' => 'Consulta las especies y la disponibilidad.', 'imagen' => 'solucion-alevinos.jpg', 'alt' => 'Alevinos sostenidos cuidadosamente en una mano'],
+            ['titulo' => 'Equipos acuícolas', 'descripcion' => 'Equipos para oxigenación y manejo del agua.', 'imagen' => 'solucion-equipos.jpg', 'alt' => 'Sistema de oxigenación instalado en estanques acuícolas'],
+            ['titulo' => 'Geomembranas', 'descripcion' => 'Venta e impermeabilización de superficies.', 'imagen' => 'solucion-geomembranas.jpg', 'alt' => 'Instalación de geomembrana para impermeabilización'],
+        ];
+    @endphp
+
+    <section id="catalogo" class="relative overflow-hidden bg-[#eef3f6] py-18 sm:py-24">
+        <div class="absolute right-0 top-0 h-full w-[28%] bg-[linear-gradient(140deg,transparent_45%,rgba(102,158,190,.1)_45%)]"></div>
+        <div class="relative mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div class="mb-10 flex flex-col justify-between gap-5 border-b border-[#243c78]/15 pb-8 sm:mb-12 sm:flex-row sm:items-end">
+                <div>
+                    <p class="mb-3 text-[0.68rem] font-semibold tracking-[0.22em] text-[#e5322d]">
+                        PRODUCTOS Y SERVICIOS
+                    </p>
+                    <h2 class="text-4xl font-extrabold tracking-[-0.02em] text-[#20366f] sm:text-5xl">
+                        Nuestras soluciones
+                    </h2>
+                </div>
+                <p class="max-w-[410px] text-sm leading-6 text-slate-600">
+                    Conoce nuestros productos y servicios para diferentes necesidades del sector.
+                </p>
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-2">
+                @foreach ($soluciones as $solucion)
+                    <article class="group relative overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_36px_rgba(27,48,91,.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#73a9c7] hover:shadow-[0_18px_42px_rgba(27,48,91,.12)]">
+                        <div class="relative h-[220px] overflow-hidden">
+                            <img src="{{ asset('images/' . $solucion['imagen']) }}"
+                                 alt="{{ $solucion['alt'] }}"
+                                 loading="lazy"
+                                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]">
+                            <div class="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(19,37,74,.46)_100%)]"></div>
+                            <span class="absolute right-5 bottom-3 text-4xl font-semibold text-white/90">
+                                {{ sprintf('%02d', $loop->iteration) }}
+                            </span>
+                        </div>
+                        <div class="p-7 sm:p-8">
+                            <h3 class="text-[1.8rem] font-bold text-[#20366f]">{{ $solucion['titulo'] }}</h3>
+                            <p class="mt-2 max-w-[390px] text-sm leading-6 font-normal text-slate-600">
+                                {{ $solucion['descripcion'] }}
+                            </p>
+                        </div>
+                        <div class="absolute bottom-0 left-0 h-1 w-0 bg-[#e5322d] transition-all duration-300 group-hover:w-full"></div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
 @endsection
