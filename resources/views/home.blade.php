@@ -58,15 +58,6 @@
     </section>
 
     {{-- Soluciones --}}
-    @php
-        $soluciones = [
-            ['titulo' => 'Tanques y reservorios', 'descripcion' => 'Soluciones de almacenamiento de agua.', 'imagen' => 'solucion-tanques.jpg', 'alt' => 'Tanques circulares para almacenamiento y manejo de agua'],
-            ['titulo' => 'Alevinos', 'descripcion' => 'Consulta las especies y la disponibilidad.', 'imagen' => 'solucion-alevinos.jpg', 'alt' => 'Alevinos sostenidos cuidadosamente en una mano'],
-            ['titulo' => 'Equipos acuícolas', 'descripcion' => 'Equipos para oxigenación y manejo del agua.', 'imagen' => 'solucion-equipos.jpg', 'alt' => 'Sistema de oxigenación instalado en estanques acuícolas'],
-            ['titulo' => 'Geomembranas', 'descripcion' => 'Venta e impermeabilización de superficies.', 'imagen' => 'solucion-geomembranas.jpg', 'alt' => 'Instalación de geomembrana para impermeabilización'],
-        ];
-    @endphp
-
     <section id="catalogo" class="relative overflow-hidden bg-[#eef3f6] py-18 sm:py-24">
         <div class="absolute right-0 top-0 h-full w-[28%] bg-[linear-gradient(140deg,transparent_45%,rgba(102,158,190,.1)_45%)]"></div>
         <div class="relative mx-auto max-w-[1240px] px-5 sm:px-8">
@@ -106,6 +97,56 @@
                         <div class="absolute bottom-0 left-0 h-1 w-0 bg-[#e5322d] transition-all duration-300 group-hover:w-full"></div>
                     </article>
                 @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Valores --}}
+    <section class="relative overflow-hidden bg-white py-18 sm:py-24">
+        <div class="pointer-events-none absolute -left-28 top-16 h-64 w-64 rounded-full border-[42px] border-[#edf5f8]"></div>
+        <div class="relative mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+                <div>
+                    <p class="mb-4 text-[0.68rem] font-semibold tracking-[0.22em] text-[#e5322d]">
+                        NUESTRO VALOR
+                    </p>
+                    <h2 class="max-w-[520px] text-4xl leading-[1.12] font-extrabold tracking-[-0.03em] text-[#20366f] sm:text-5xl">
+                        ¿Por qué elegir nuestras soluciones?
+                    </h2>
+                    <p class="mt-6 max-w-[480px] text-base leading-7 font-normal text-slate-600">
+                        Tecnología y soluciones pensadas para responder a las necesidades de tu proyecto.
+                    </p>
+                </div>
+
+                <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+                    @foreach ($valores as $valor)
+                        <article class="relative border-t border-[#243c78]/15 pt-6">
+                            <span class="mb-5 grid h-11 w-11 place-items-center rounded-lg bg-[#e9eefb] text-[#31528f]">
+                                <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    {!! $valor['icono'] !!}
+                                </svg>
+                            </span>
+                            <h3 class="text-lg font-bold text-[#20366f]">{{ $valor['titulo'] }}</h3>
+                            <p class="mt-3 text-sm leading-6 font-normal text-slate-600">{{ $valor['descripcion'] }}</p>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="relative mt-16 overflow-hidden rounded-xl bg-[#20366f] px-7 py-9 shadow-[0_18px_48px_rgba(31,54,111,.18)] sm:px-10 lg:px-12">
+                <div class="absolute inset-0 bg-[linear-gradient(110deg,rgba(32,54,111,.98)_0%,rgba(42,74,137,.92)_58%,rgba(103,164,194,.72)_100%)]"></div>
+                <div class="absolute -right-24 -top-20 h-60 w-60 skew-x-[-12deg] border-l-[24px] border-white/10 bg-white/[0.04]"></div>
+                <div class="relative flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
+                    <h3 class="max-w-[650px] text-2xl leading-tight font-bold text-white sm:text-3xl">
+                        ¿Quieres conocer más sobre nuestros productos?
+                    </h3>
+                    <a href="#catalogo"
+                       class="inline-flex min-h-13 shrink-0 items-center justify-center gap-3 rounded-md bg-[#e5322d] px-6 text-xs font-bold tracking-[0.12em] text-white shadow-[0_10px_24px_rgba(12,27,62,.2)] transition-transform hover:-translate-y-0.5">
+                        EXPLORAR CATÁLOGO
+                        <x-arrow-icon />
+                    </a>
+                </div>
             </div>
         </div>
     </section>
