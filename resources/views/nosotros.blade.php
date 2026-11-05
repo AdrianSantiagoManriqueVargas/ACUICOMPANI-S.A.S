@@ -86,4 +86,91 @@
             </article>
         </div>
     </section>
+
+    {{-- ¿Qué hacemos? --}}
+    <section class="bg-white py-18 sm:py-24">
+        <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div class="mb-12">
+                <p class="text-xs font-semibold tracking-[0.2em] text-[#e5322d]">NUESTRO PORTAFOLIO</p>
+                <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-[#20366f] sm:text-5xl">
+                    ¿Qué hacemos?
+                </h2>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+                @foreach ($areas as $area)
+                    <article class="group grid overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_36px_rgba(27,48,91,.06)] sm:grid-cols-[180px_1fr]">
+                        @if ($area['imagen'])
+                            <img src="{{ asset('images/' . $area['imagen']) }}" alt="" loading="lazy"
+                                class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] sm:h-full">
+                        @else
+                            <div class="grid h-52 w-full place-items-center border-b-2 border-dashed border-[#243c78]/25 bg-[#f5f7fa] text-center sm:h-full sm:border-r-2 sm:border-b-0">
+                                <div>
+                                    <svg aria-hidden="true" class="mx-auto h-8 w-8 text-[#243c78]/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                                        <circle cx="9" cy="11" r="2" />
+                                        <path d="m21 16-5-5-8 8" />
+                                    </svg>
+                                    <p class="mt-2 text-xs font-semibold text-[#243c78]/60">Espacio para foto</p>
+                                </div>
+                            </div>
+                        @endif
+                        <div class="p-7">
+                            <h3 class="text-xl font-bold text-[#20366f]">{{ $area['titulo'] }}</h3>
+                            <p class="mt-3 text-sm leading-6 text-slate-600">{{ $area['descripcion'] }}</p>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Nuestro enfoque --}}
+    <section class="relative overflow-hidden bg-[#20366f] py-18 text-white sm:py-24">
+        <img src="{{ asset('images/fondo-peces.png') }}" alt=""
+             class="absolute inset-0 h-full w-full object-cover opacity-[0.06]">
+        <div class="relative mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+            <div>
+                <p class="text-xs font-semibold tracking-[0.2em] text-[#9bc9de]">NUESTRO ENFOQUE</p>
+                <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+                    Soluciones para cada proyecto
+                </h2>
+            </div>
+            <p class="text-base leading-8 text-white/75">
+                Buscamos facilitar el acceso a productos y soluciones que respondan
+                a las necesidades de cada proyecto, ofreciendo información sobre
+                sus características y opciones de consulta.
+            </p>
+        </div>
+    </section>
+
+    {{-- Llamado final --}}
+    <section class="bg-white py-18 sm:py-24">
+        <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div class="rounded-xl border border-slate-200 bg-[#f7f9fb] px-7 py-10 sm:px-12 sm:py-12">
+                <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+                    <div>
+                        <h2 class="text-3xl font-extrabold tracking-[-0.03em] text-[#20366f]">
+                            ¿Quieres conocer nuestras soluciones?
+                        </h2>
+                        <p class="mt-4 max-w-[700px] text-sm leading-7 text-slate-600">
+                            Explora el catálogo o comunícate con nuestro equipo para
+                            consultar información sobre los productos y servicios.
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-3 sm:flex-row">
+                        <a href="{{ url('/') }}#catalogo"
+                           class="inline-flex min-h-13 items-center justify-center gap-3 rounded-md bg-[#e5322d] px-6 text-xs font-bold tracking-[0.12em] text-white">
+                            VER CATÁLOGO
+                            <x-arrow-icon />
+                        </a>
+                        <a href="#contacto"
+                           class="inline-flex min-h-13 items-center justify-center gap-3 rounded-md border border-[#20366f]/25 px-6 text-xs font-semibold tracking-[0.12em] text-[#20366f]">
+                            CONTACTAR
+                            <x-arrow-icon />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 @endsection
