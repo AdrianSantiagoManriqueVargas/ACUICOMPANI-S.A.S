@@ -21,4 +21,14 @@ class Categoria extends Model
             'activo' => 'boolean',
         ];
     }
+
+    public function productos()
+    {
+        return $this->hasMany(Producto::class);
+    }
+
+    public function scopeActivas($query)
+    {
+        return $query->where('activo', true)->orderBy('orden');
+    }
 }

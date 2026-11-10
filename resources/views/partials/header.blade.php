@@ -2,7 +2,7 @@
     $navItems = [
         ['label' => 'INICIO',    'href' => url('/'),            'active' => request()->is('/')],
         ['label' => 'NOSOTROS',  'href' => url('/nosotros'),    'active' => request()->is('nosotros')],
-        ['label' => 'SERVICIOS', 'href' => url('/') . '#catalogo', 'active' => false],
+        ['label' => 'CATÁLOGO',  'href' => url('/catalogo'),       'active' => request()->is('catalogo*')],
         ['label' => 'CONTACTO',  'href' => url('/') . '#contacto', 'active' => false],
     ];
 @endphp
