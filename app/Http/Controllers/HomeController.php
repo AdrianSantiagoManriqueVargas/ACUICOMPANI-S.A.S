@@ -8,28 +8,32 @@ class HomeController extends Controller
     {
         $soluciones = [
             [
-                'titulo' => 'Tanques y reservorios',
-                'descripcion' => 'Soluciones de almacenamiento de agua.',
-                'imagen' => 'solucion-tanques.jpg',
-                'alt' => 'Tanques circulares para almacenamiento y manejo de agua',
+                'numero' => '01',
+                'nombre' => 'Tanques y reservorios',
+                'descripcion' => 'Tanques tipo australiano y estanques en geomembrana, fabricados a la medida para almacenamiento de agua y proyectos acuícolas.',
+                'imagen' => 'tanque-2-anillos-01.jpg',
+                'alt' => 'Tanque tipo australiano en acero galvanizado',
             ],
             [
-                'titulo' => 'Alevinos',
-                'descripcion' => 'Consulta las especies y la disponibilidad.',
-                'imagen' => 'solucion-alevinos.jpg',
-                'alt' => 'Alevinos sostenidos cuidadosamente en una mano',
+                'numero' => '02',
+                'nombre' => 'Alevinos',
+                'descripcion' => 'Especies comerciales certificadas para cultivos acuícolas, bajo estándares biológicos de la acuicultura.',
+                'imagen' => null,
+                'alt' => 'Alevinos para cultivo acuícola',
             ],
             [
-                'titulo' => 'Equipos acuícolas',
-                'descripcion' => 'Equipos para oxigenación y manejo del agua.',
-                'imagen' => 'solucion-equipos.jpg',
-                'alt' => 'Sistema de oxigenación instalado en estanques acuícolas',
+                'numero' => '03',
+                'nombre' => 'Equipos acuícolas',
+                'descripcion' => 'Sistemas de aireación, medición de calidad de agua y biofiltración para proyectos piscícolas.',
+                'imagen' => null,
+                'alt' => 'Equipos de aireación acuícola',
             ],
             [
-                'titulo' => 'Geomembranas',
-                'descripcion' => 'Venta e impermeabilización de superficies.',
-                'imagen' => 'solucion-geomembranas.jpg',
-                'alt' => 'Instalación de geomembrana para impermeabilización',
+                'numero' => '04',
+                'nombre' => 'Geomembranas',
+                'descripcion' => 'Impermeabilización de tanques, lagos y reservorios con geomembranas HDPE de alta densidad.',
+                'imagen' => 'geomembrana-lago-01.jpg',
+                'alt' => 'Reservorio impermeabilizado con geomembrana',
             ],
         ];
 
