@@ -4,25 +4,26 @@
 
 @section('content')
     {{-- Portada --}}
-    <section class="relative isolate overflow-hidden bg-[#edf3f7] py-16 sm:py-24">
-        <img src="{{ asset('images/fondo-peces.png') }}" alt=""
-             class="absolute inset-0 -z-20 h-full w-full object-cover opacity-55">
-        <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(255,255,255,.94)_0%,rgba(255,255,255,.8)_56%,rgba(36,60,120,.78)_100%)]"></div>
-        <div class="absolute -right-24 -top-[15%] -z-10 h-[130%] w-[42%] skew-x-[-10deg] border-l-[18px] border-[#89bed4]/55 bg-[linear-gradient(90deg,rgba(104,164,194,.25),rgba(30,48,105,.72))]"></div>
+    <section class="relative isolate overflow-hidden bg-[#172443] py-4 sm:py-6">
+        <img src="{{ asset('images/geomembrana-lago-01.jpg') }}" alt="" aria-hidden="true"
+            class="absolute inset-0 h-full w-full object-cover opacity-30">
+        <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,36,67,.55)_0%,rgba(23,36,67,.92)_100%)]"></div>
 
-        <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
-            <p class="mb-5 text-xs font-semibold tracking-[0.22em] text-[#e5322d]">PRODUCTOS Y SERVICIOS</p>
-            <h1 class="text-5xl leading-[1.05] font-extrabold tracking-[-0.04em] text-[#20366f] sm:text-6xl">
-                Catálogo
+        <div class="relative mx-auto max-w-[1240px] px-5 sm:px-8">
+            <p class="mb-3 text-[0.68rem] font-semibold tracking-[0.22em] text-[#e5322d]">NUESTRO CATÁLOGO</p>
+
+            <h1 class="max-w-2xl text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-5xl">
+                Especificaciones técnicas claras, para que elijas sin rodeos
             </h1>
-            <p class="mt-6 max-w-[720px] text-base leading-8 text-slate-600">
-                Explora nuestras categorías y conoce las especificaciones de cada producto.
+
+            <p class="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
+                Diámetro y capacidad exactos de cada tanque y estanque. Si lo que necesitas no está aquí, escríbenos y te cotizamos directo por WhatsApp.
             </p>
         </div>
     </section>
 
     {{-- Categorías --}}
-    <section class="bg-[#eef3f6] py-18 sm:py-24">
+    <section class="bg-[#eef3f6] py-18 sm:py-20">
         <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
             @if ($categorias->isEmpty())
                 <p class="text-base text-slate-600">Pronto publicaremos nuestro catálogo.</p>

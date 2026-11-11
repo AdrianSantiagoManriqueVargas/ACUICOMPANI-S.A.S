@@ -43,7 +43,7 @@
             </div>
 
             <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                <a href="#catalogo"
+                <a href="{{ url('/catalogo') }}"
                    class="flex min-h-14 items-center justify-between gap-8 rounded-md bg-[#e5322d] px-6 text-[0.72rem] font-bold tracking-[0.16em] text-white shadow-[0_12px_26px_rgba(229,50,45,.2)] transition-transform hover:-translate-y-0.5">
                     VER CATÁLOGO
                     <x-arrow-icon />

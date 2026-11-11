@@ -158,7 +158,7 @@
                         </p>
                     </div>
                     <div class="flex flex-col gap-3 sm:flex-row">
-                        <a href="{{ url('/') }}#catalogo"
+                        <a href="{{ url('/catalogo') }}"
                            class="inline-flex min-h-13 items-center justify-center gap-3 rounded-md bg-[#e5322d] px-6 text-xs font-bold tracking-[0.12em] text-white">
                             VER CATÁLOGO
                             <x-arrow-icon />
