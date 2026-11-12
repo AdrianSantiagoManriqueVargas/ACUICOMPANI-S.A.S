@@ -34,8 +34,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::delete('/productos/{producto}', [ProductoController::class, 'destroy'])->name('productos.destroy');
 
     Route::post('/productos/{producto}/medidas', [MedidaController::class, 'store'])->name('medidas.store');
-    Route::put('/productos/{producto}/medidas/{medida}', [MedidaController::class, 'update'])->name('medidas.update');
-    Route::delete('/productos/{producto}/medidas/{medida}', [MedidaController::class, 'destroy'])->name('medidas.destroy');
+    Route::put('/productos/{producto}/medidas/{medida}', [MedidaController::class, 'update'])->name('medidas.update')->scopeBindings();
+    Route::delete('/productos/{producto}/medidas/{medida}', [MedidaController::class, 'destroy'])->name('medidas.destroy')->scopeBindings();
 });
 
 Route::get('/', [HomeController::class, 'index'])->name('inicio');

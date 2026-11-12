@@ -16,6 +16,7 @@ class UpdateMedidaRequest extends FormRequest
         return [
             'diametro' => ['required', 'numeric', 'min:0'],
             'capacidad' => ['required', 'numeric', 'min:0'],
+            'unidad_capacidad' => ['nullable', 'string', 'max:10'],
             'orden' => ['nullable', 'integer', 'min:0'],
         ];
     }

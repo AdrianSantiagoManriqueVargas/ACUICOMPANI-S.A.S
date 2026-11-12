@@ -13,8 +13,7 @@ class ProductoController extends Controller
 {
     public function index()
     {
-        $productos = Producto::with('categoria')->orderBy('orden')->get();
-
+        $productos = Producto::with('categoria')->withCount('medidas')->orderBy('orden')->get();
         return view('admin.productos.index', compact('productos'));
     }
 

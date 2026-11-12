@@ -27,7 +27,7 @@
                     <tr class="odd:bg-[#f6f8fa]">
                         <td class="px-4 py-2.5 font-semibold text-[#172443]">{{ $producto->nombre }}</td>
                         <td class="px-4 py-2.5 text-slate-600">{{ $producto->categoria->nombre }}</td>
-                        <td class="px-4 py-2.5 text-slate-600">{{ $producto->medidas()->count() }}</td>
+                        <td class="px-4 py-2.5 text-slate-600">{{ $producto->medidas_count }}</td>
                         <td class="px-4 py-2.5">
                             @if ($producto->activo)
                                 <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Activo</span>
