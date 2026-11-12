@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreCategoriaRequest;
+use App\Http\Requests\Admin\UpdateCategoriaRequest;
 use App\Models\Categoria;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 
 class CategoriaController extends Controller
 {
@@ -22,9 +22,9 @@ class CategoriaController extends Controller
         return view('admin.categorias.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreCategoriaRequest $request)
     {
-        $data = $this->validarDatos($request);
+        $data = $request->validated();
         $data['slug'] = Str::slug($data['nombre']);
         $data['activo'] = $request->boolean('activo');
 
@@ -38,9 +38,9 @@ class CategoriaController extends Controller
         return view('admin.categorias.edit', compact('categoria'));
     }
 
-    public function update(Request $request, Categoria $categoria)
+    public function update(UpdateCategoriaRequest $request, Categoria $categoria)
     {
-        $data = $this->validarDatos($request, $categoria->id);
+        $data = $request->validated();
         $data['slug'] = Str::slug($data['nombre']);
         $data['activo'] = $request->boolean('activo');
 
@@ -54,18 +54,5 @@ class CategoriaController extends Controller
         $categoria->delete();
 
         return redirect()->route('admin.categorias.index')->with('mensaje', 'Categoría eliminada.');
-    }
-
-    private function validarDatos(Request $request, ?int $ignorarId = null): array
-    {
-        return $request->validate([
-            'nombre' => [
-                'required', 'string', 'max:255',
-                Rule::unique('categorias', 'nombre')->ignore($ignorarId),
-            ],
-            'descripcion' => ['nullable', 'string'],
-            'imagen' => ['nullable', 'string', 'max:255'],
-            'orden' => ['nullable', 'integer', 'min:0'],
-        ]);
     }
 }

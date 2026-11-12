@@ -14,6 +14,8 @@
             <nav class="flex items-center gap-6">
                 <a href="{{ route('admin.categorias.index') }}" class="text-sm font-semibold text-[#172443] transition-colors hover:text-[#243c78]">Categorías</a>
 
+                <a href="{{ route('admin.productos.index') }}" class="text-sm font-semibold text-[#172443] transition-colors hover:text-[#243c78]">Productos</a>
+
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="text-sm font-semibold text-slate-500 transition-colors hover:text-[#e5322d]">
