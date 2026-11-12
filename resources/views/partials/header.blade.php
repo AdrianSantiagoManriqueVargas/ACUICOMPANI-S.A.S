@@ -37,8 +37,8 @@
         </nav>
 
         <a href="mailto:acuicompani@gmail.com"
-            class="hidden items-center gap-2 rounded-full border border-[#243c78]/20 px-5 py-2.5 text-[0.68rem] font-semibold tracking-[0.14em] text-[#243c78] transition-colors hover:border-[#243c78] lg:flex">
-            HABLEMOS
+            class="hidden items-center gap-2.5 rounded-md border border-[#243c78]/30 bg-white px-5 py-2.5 text-[0.68rem] font-semibold tracking-[0.14em] text-[#243c78] transition-colors hover:bg-[#243c78] hover:text-white lg:flex">
+            SOLICITAR INFORMACIÓN
             <x-arrow-icon />
         </a>
 

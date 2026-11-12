@@ -14,7 +14,7 @@
             <p class="mb-5 text-xs font-semibold tracking-[0.22em] text-[#e5322d]">
                 CONOCE NUESTRA EMPRESA
             </p>
-            <h1 class="max-w-[760px] text-5xl leading-[1.05] font-extrabold tracking-[-0.04em] text-[#20366f] sm:text-6xl">
+            <h1 class="max-w-[760px] text-5xl leading-[1.05] font-extrabold tracking-tight text-[#20366f] sm:text-6xl">
                 Nosotros
             </h1>
             <p class="mt-5 text-lg font-semibold text-[#5d97b5]">
@@ -46,7 +46,7 @@
 
             <div>
                 <p class="text-xs font-semibold tracking-[0.2em] text-[#e5322d]">PRESENTACIÓN DE LA EMPRESA</p>
-                <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-[#20366f] sm:text-5xl">
+                <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-[#20366f] sm:text-5xl">
                     ¿Quiénes somos?
                 </h2>
                 {{-- Texto provisional: reemplazar con la historia que envíe el cliente --}}
@@ -63,7 +63,7 @@
         <div class="mx-auto grid max-w-[1240px] gap-8 px-5 sm:px-8 lg:grid-cols-2">
             <article class="rounded-xl border border-t-4 border-slate-200 border-t-[#e5322d] bg-white p-8 shadow-[0_12px_36px_rgba(27,48,91,.06)] sm:p-10">
                 <p class="text-xs font-semibold tracking-[0.2em] text-[#e5322d]">LO QUE NOS MUEVE</p>
-                <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-[#20366f]">Misión</h2>
+                <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-[#20366f]">Misión</h2>
                 <p class="mt-6 text-base leading-8 text-slate-600">
                     Impulsar el desarrollo sostenible y la productividad acuícola y agrícola
                     mediante el diseño e instalación de infraestructura hídrica con
@@ -76,7 +76,7 @@
 
             <article class="rounded-xl border border-t-4 border-slate-200 border-t-[#20366f] bg-white p-8 shadow-[0_12px_36px_rgba(27,48,91,.06)] sm:p-10">
                 <p class="text-xs font-semibold tracking-[0.2em] text-[#e5322d]">HACIA DÓNDE VAMOS</p>
-                <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-[#20366f]">Visión</h2>
+                <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-[#20366f]">Visión</h2>
                 <p class="mt-6 text-base leading-8 text-slate-600">
                     Consolidarnos como el aliado estratégico predilecto para el sector
                     productivo y agroindustrial en soluciones de agua y energía limpia,
@@ -92,7 +92,7 @@
         <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div class="mb-12">
                 <p class="text-xs font-semibold tracking-[0.2em] text-[#e5322d]">NUESTRO PORTAFOLIO</p>
-                <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-[#20366f] sm:text-5xl">
+                <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-[#20366f] sm:text-5xl">
                     ¿Qué hacemos?
                 </h2>
             </div>
@@ -131,7 +131,7 @@
         <div class="relative mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
             <div>
                 <p class="text-xs font-semibold tracking-[0.2em] text-[#9bc9de]">NUESTRO ENFOQUE</p>
-                <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+                <h2 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
                     Soluciones para cada proyecto
                 </h2>
             </div>
@@ -149,7 +149,7 @@
             <div class="rounded-xl border border-slate-200 bg-[#f7f9fb] px-7 py-10 sm:px-12 sm:py-12">
                 <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
                     <div>
-                        <h2 class="text-3xl font-extrabold tracking-[-0.03em] text-[#20366f]">
+                        <h2 class="text-3xl font-extrabold tracking-tight text-[#20366f]">
                             ¿Quieres conocer nuestras soluciones?
                         </h2>
                         <p class="mt-4 max-w-[700px] text-sm leading-7 text-slate-600">
