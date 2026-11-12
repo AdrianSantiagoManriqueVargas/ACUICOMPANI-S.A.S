@@ -1,0 +1,58 @@
+@extends('layouts.admin')
+
+@section('title', 'Categorias | Panel administrativo')
+
+@section('content')
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold">Categorías</h1>
+        <a href="{{ route('admin.categorias.create') }}"
+           class="rounded-md bg-[#243c78] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#1b2d5c]">
+            Nueva categoría
+        </a>
+    </div>
+
+    <div class="mt-6 overflow-x-auto rounded-md border border-slate-200 bg-white">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-[#243c78] text-white">
+                <tr>
+                    <th class="px-4 py-2.5 font-semibold">Nombre</th>
+                    <th class="px-4 py-2.5 font-semibold">Productos</th>
+                    <th class="px-4 py-2.5 font-semibold">Estado</th>
+                    <th class="px-4 py-2.5"></th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @forelse ($categorias as $categoria)
+                    <tr class="odd:bg-[#f6f8fa]">
+                        <td class="px-4 py-2.5 font-semibold text-[#172443]">{{ $categoria->nombre }}</td>
+                        <td class="px-4 py-2.5 text-slate-600">{{ $categoria->productos()->count() }}</td>
+                        <td class="px-4 py-2.5">
+                            @if ($categoria->activo)
+                                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Activa</span>
+                            @else
+                                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">Inactiva</span>
+                            @endif
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                            <div class="flex items-center justify-end gap-3">
+                                <a href="{{ route('admin.categorias.edit', $categoria) }}"
+                                   class="text-sm font-semibold text-[#243c78] hover:underline">Editar</a>
+
+                                <form method="POST" action="{{ route('admin.categorias.destroy', $categoria) }}"
+                                      onsubmit="return confirm('¿Eliminar esta categoría? También se eliminarán sus productos y medidas.');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-sm font-semibold text-red-600 hover:underline">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="px-4 py-6 text-center text-slate-500">No hay categorías todavía.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+@endsection

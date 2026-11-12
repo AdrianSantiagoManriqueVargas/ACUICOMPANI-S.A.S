@@ -11,16 +11,25 @@
         <div class="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 sm:px-8">
             <span class="text-sm font-bold">Acuicompani · Panel administrativo</span>
 
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="text-sm font-semibold text-slate-500 transition-colors hover:text-[#e5322d]">
-                    Cerrar sesión
-                </button>
-            </form>
+            <nav class="flex items-center gap-6">
+                <a href="{{ route('admin.categorias.index') }}" class="text-sm font-semibold text-[#172443] transition-colors hover:text-[#243c78]">Categorías</a>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="text-sm font-semibold text-slate-500 transition-colors hover:text-[#e5322d]">
+                        Cerrar sesión
+                    </button>
+                </form>
+            </nav>
         </div>
     </header>
 
     <main class="mx-auto max-w-[1240px] px-5 py-10 sm:px-8">
+        @if (session('mensaje'))
+            <div class="mb-6 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
+                {{ session('mensaje') }}
+            </div>
+        @endif
         @yield('content')
     </main>
 </body>
