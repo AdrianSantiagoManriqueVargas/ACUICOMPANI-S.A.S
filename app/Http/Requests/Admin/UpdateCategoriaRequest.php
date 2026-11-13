@@ -20,7 +20,7 @@ class UpdateCategoriaRequest extends FormRequest
                 Rule::unique('categorias', 'nombre')->ignore($this->route('categoria')),
             ],
             'descripcion' => ['nullable', 'string'],
-            'imagen' => ['nullable', 'string', 'max:255'],
+            'imagen' => ['nullable', 'image', 'max:4096'],
             'orden' => ['nullable', 'integer', 'min:0'],
         ];
     }

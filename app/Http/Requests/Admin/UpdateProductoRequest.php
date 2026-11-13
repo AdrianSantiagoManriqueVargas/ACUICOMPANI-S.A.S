@@ -21,7 +21,7 @@ class UpdateProductoRequest extends FormRequest
                 Rule::unique('productos', 'nombre')->ignore($this->route('producto')),
             ],
             'descripcion' => ['nullable', 'string'],
-            'imagen' => ['nullable', 'string', 'max:255'],
+            'imagen' => ['nullable', 'image', 'max:4096'],
             'orden' => ['nullable', 'integer', 'min:0'],
         ];
     }

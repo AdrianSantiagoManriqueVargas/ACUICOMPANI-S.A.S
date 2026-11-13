@@ -140,7 +140,7 @@
                     <h3 class="max-w-[650px] text-2xl leading-tight font-bold text-white sm:text-3xl">
                         ¿Desea conocer más sobre nuestros productos?
                     </h3>
-                    <a href="#catalogo"
+                    <a href="{{ url('/catalogo') }}"
                        class="inline-flex min-h-13 shrink-0 items-center justify-center gap-3 rounded-md bg-[#e5322d] px-6 text-xs font-bold tracking-[0.12em] text-white shadow-[0_10px_24px_rgba(12,27,62,.2)] transition-transform hover:-translate-y-0.5">
                         EXPLORAR CATÁLOGO
                         <x-arrow-icon />

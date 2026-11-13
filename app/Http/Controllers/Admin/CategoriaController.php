@@ -6,10 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreCategoriaRequest;
 use App\Http\Requests\Admin\UpdateCategoriaRequest;
 use App\Models\Categoria;
+use App\Services\ImagenService;
 use Illuminate\Support\Str;
 
 class CategoriaController extends Controller
 {
+    public function __construct(private ImagenService $imagenes)
+    {
+    }
+
     public function index()
     {
         $categorias = Categoria::orderBy('orden')->get();
@@ -28,6 +33,10 @@ class CategoriaController extends Controller
         $data['slug'] = Str::slug($data['nombre']);
         $data['activo'] = $request->boolean('activo');
 
+        if ($request->hasFile('imagen')) {
+            $data['imagen'] = $this->imagenes->guardar($request->file('imagen'), $data['slug']);
+        }
+
         Categoria::create($data);
 
         return redirect()->route('admin.categorias.index')->with('mensaje', 'Categoría creada correctamente.');
@@ -43,6 +52,11 @@ class CategoriaController extends Controller
         $data = $request->validated();
         $data['slug'] = Str::slug($data['nombre']);
         $data['activo'] = $request->boolean('activo');
+
+        if ($request->hasFile('imagen')) {
+            $this->imagenes->eliminar($categoria->imagen); // Borra la anterior si existía
+            $data['imagen'] = $this->imagenes->guardar($request->file('imagen'), $data['slug']);
+        }
 
         $categoria->update($data);
 

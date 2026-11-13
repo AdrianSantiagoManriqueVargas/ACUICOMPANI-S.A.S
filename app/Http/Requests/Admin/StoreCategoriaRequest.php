@@ -16,7 +16,7 @@ class StoreCategoriaRequest extends FormRequest
         return [
             'nombre' => ['required', 'string', 'max:255', 'unique:categorias,nombre'],
             'descripcion' => ['nullable', 'string'],
-            'imagen' => ['nullable', 'string', 'max:255'],
+            'imagen' => ['nullable', 'image', 'max:4096'],
             'orden' => ['nullable', 'integer', 'min:0'],
         ];
     }

@@ -17,7 +17,7 @@ class StoreProductoRequest extends FormRequest
             'categoria_id' => ['required', 'exists:categorias,id'],
             'nombre' => ['required', 'string', 'max:255', 'unique:productos,nombre'],
             'descripcion' => ['nullable', 'string'],
-            'imagen' => ['nullable', 'string', 'max:255'],
+            'imagen' => ['nullable', 'image', 'max:4096'],
             'orden' => ['nullable', 'integer', 'min:0'],
         ];
     }

@@ -5,7 +5,7 @@
 @section('content')
     <h1 class="text-2xl font-bold">Editar producto</h1>
 
-    <form method="POST" action="{{ route('admin.productos.update', $producto) }}" class="mt-6 max-w-xl">
+    <form method="POST" action="{{ route('admin.productos.update', $producto) }}" enctype="multipart/form-data" class="mt-6 max-w-xl">
         @method('PUT')
         @include('admin.productos._form')
     </form>
