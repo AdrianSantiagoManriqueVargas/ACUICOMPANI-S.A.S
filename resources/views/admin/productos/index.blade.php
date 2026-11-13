@@ -11,6 +11,31 @@
         </a>
     </div>
 
+    {{-- Buscador y filtro por categoría --}}
+    <form method="GET" action="{{ route('admin.productos.index') }}" class="mt-4 flex flex-wrap gap-2">
+        <input type="text" name="buscar" value="{{ request('buscar') }}" placeholder="Buscar producto..."
+               class="w-full max-w-xs rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-[#243c78] focus:outline-none">
+
+        <select name="categoria_id" class="rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-[#243c78] focus:outline-none">
+            <option value="">Todas las categorías</option>
+            @foreach ($categorias as $cat)
+                <option value="{{ $cat->id }}" @selected(request('categoria_id') == $cat->id)>
+                    {{ $cat->nombre }}
+                </option>
+            @endforeach
+        </select>
+
+        <button type="submit" class="rounded-md bg-[#243c78] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1b2d5c]">
+            Filtrar
+        </button>
+
+        @if(request('buscar') || request('categoria_id'))
+            <a href="{{ route('admin.productos.index') }}" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                Limpiar
+            </a>
+        @endif
+    </form>
+
     <div class="mt-6 overflow-x-auto rounded-md border border-slate-200 bg-white">
         <table class="w-full text-left text-sm">
             <thead class="bg-[#243c78] text-white">

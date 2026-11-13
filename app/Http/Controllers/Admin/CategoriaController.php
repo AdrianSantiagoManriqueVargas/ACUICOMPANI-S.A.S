@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\UpdateCategoriaRequest;
 use App\Models\Categoria;
 use App\Services\ImagenService;
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 
 class CategoriaController extends Controller
 {
@@ -15,9 +16,9 @@ class CategoriaController extends Controller
     {
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $categorias = Categoria::orderBy('orden')->get();
+        $categorias = Categoria::withCount('productos')->when($request->filled('buscar'), fn ($q) => $q->where('nombre', 'like', '%' . $request->buscar , '%'))->orderBy('orden')->get();
 
         return view('admin.categorias.index', compact('categorias'));
     }
@@ -65,6 +66,7 @@ class CategoriaController extends Controller
 
     public function destroy(Categoria $categoria)
     {
+        $this->imagenes->eliminar($categoria->imagen);
         $categoria->delete();
 
         return redirect()->route('admin.categorias.index')->with('mensaje', 'Categoría eliminada.');

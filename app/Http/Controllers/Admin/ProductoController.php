@@ -9,6 +9,7 @@ use App\Models\Categoria;
 use App\Models\Producto;
 use App\Services\ImagenService;
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 
 class ProductoController extends Controller
 {
@@ -16,11 +17,12 @@ class ProductoController extends Controller
     {
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $productos = Producto::with('categoria')->withCount('medidas')->orderBy('orden')->get();
+        $categorias = Categoria::orderBy('nombre')->get();
+        $productos = Producto::with('categoria')->withCount('medidas')->when($request->filled('buscar'), fn ($q) => $q->where('nombre', 'like', '%' . $request->buscar , '%'))->when($request->filled('categoria_id'), fn ($q)=>$q->where('categoria_id', $request->categoria_id))->orderBy('orden')->get();
 
-        return view('admin.productos.index', compact('productos'));
+        return view('admin.productos.index', compact('productos', 'categorias'));
     }
 
     public function create()
@@ -71,6 +73,7 @@ class ProductoController extends Controller
 
     public function destroy(Producto $producto)
     {
+        $this->imagenes->eliminar($producto->imagen);
         $producto->delete();
 
         return redirect()->route('admin.productos.index')->with('mensaje', 'Producto eliminado.');

@@ -11,6 +11,20 @@
         </a>
     </div>
 
+    {{-- Buscador --}}
+    <form method="GET" action="{{ route('admin.categorias.index') }}" class="mt-4 flex gap-2">
+        <input type="text" name="buscar" value="{{ request('buscar') }}" placeholder="Buscar categoría..."
+               class="w-full max-w-xs rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-[#243c78] focus:outline-none">
+        <button type="submit" class="rounded-md bg-[#243c78] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1b2d5c]">
+            Buscar
+        </button>
+        @if(request('buscar'))
+            <a href="{{ route('admin.categorias.index') }}" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                Limpiar
+            </a>
+        @endif
+    </form>
+
     <div class="mt-6 overflow-x-auto rounded-md border border-slate-200 bg-white">
         <table class="w-full text-left text-sm">
             <thead class="bg-[#243c78] text-white">
@@ -55,4 +69,4 @@
             </tbody>
         </table>
     </div>
-@endsection
+@endsection 
