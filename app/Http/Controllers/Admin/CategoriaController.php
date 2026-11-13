@@ -18,7 +18,7 @@ class CategoriaController extends Controller
 
     public function index(Request $request)
     {
-        $categorias = Categoria::withCount('productos')->when($request->filled('buscar'), fn ($q) => $q->where('nombre', 'like', '%' . $request->buscar , '%'))->orderBy('orden')->get();
+        $categorias = Categoria::withCount('productos')->when($request->filled('buscar'), fn ($q) => $q->where('nombre', 'like', '%' . $request->buscar , '%'))->orderBy('orden')->paginate(10)->withQueryString();
 
         return view('admin.categorias.index', compact('categorias'));
     }

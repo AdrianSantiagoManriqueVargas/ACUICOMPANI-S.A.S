@@ -20,7 +20,7 @@ class ProductoController extends Controller
     public function index(Request $request)
     {
         $categorias = Categoria::orderBy('nombre')->get();
-        $productos = Producto::with('categoria')->withCount('medidas')->when($request->filled('buscar'), fn ($q) => $q->where('nombre', 'like', '%' . $request->buscar , '%'))->when($request->filled('categoria_id'), fn ($q)=>$q->where('categoria_id', $request->categoria_id))->orderBy('orden')->get();
+        $productos = Producto::with('categoria')->withCount('medidas')->when($request->filled('buscar'), fn ($q) => $q->where('nombre', 'like', '%' . $request->buscar , '%'))->when($request->filled('categoria_id'), fn ($q)=>$q->where('categoria_id', $request->categoria_id))->orderBy('orden')->paginate(10)->withQueryString();
 
         return view('admin.productos.index', compact('productos', 'categorias'));
     }
