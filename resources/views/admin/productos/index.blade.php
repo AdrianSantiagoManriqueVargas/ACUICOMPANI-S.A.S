@@ -50,7 +50,19 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($productos as $producto)
                     <tr class="odd:bg-[#f6f8fa]">
-                        <td class="px-4 py-2.5 font-semibold text-[#172443]">{{ $producto->nombre }}</td>
+                        <td class="px-4 py-2.5">
+                            <div class="flex items-center gap-3">
+                                @if ($producto->imagen)
+                                    <img src="{{ asset('images/' . $producto->imagen) }}" alt=""
+                                        class="h-10 w-10 shrink-0 rounded-md border border-slate-200 object-cover">
+                                @else
+                                    <div class="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-dashed border-slate-300 bg-[#f5f7fa]">
+                                        <span class="text-[0.6rem] font-semibold text-slate-400">Sin foto</span>
+                                    </div>
+                                @endif
+                                <span class="font-semibold text-[#172443]">{{ $producto->nombre }}</span>
+                            </div>
+                        </td>
                         <td class="px-4 py-2.5 text-slate-600">{{ $producto->categoria->nombre }}</td>
                         <td class="px-4 py-2.5 text-slate-600">{{ $producto->medidas_count }}</td>
                         <td class="px-4 py-2.5">
