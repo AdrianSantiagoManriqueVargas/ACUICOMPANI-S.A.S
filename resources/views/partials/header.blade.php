@@ -23,6 +23,8 @@
             </span>
         </a>
 
+        {{-- Navegación principal --}}
+
         <nav aria-label="Navegación principal" class="hidden md:block">
             <ul class="flex items-center gap-8 lg:gap-11">
                 @foreach ($navItems as $item)
@@ -36,12 +38,36 @@
             </ul>
         </nav>
 
-        <a href="mailto:acuicompani@gmail.com"
-            class="hidden items-center gap-2.5 rounded-md border border-[#243c78]/30 bg-white px-5 py-2.5 text-[0.68rem] font-semibold tracking-[0.14em] text-[#243c78] transition-colors hover:bg-[#243c78] hover:text-white lg:flex">
-            SOLICITAR INFORMACIÓN
-            <x-arrow-icon />
-        </a>
+        {{-- Botones de contacto y acceso admin --}}
 
+        <div class="hidden items-center gap-4 lg:flex">
+            <a href="mailto:acuicompani@gmail.com"
+                class="inline-flex items-center gap-2.5 rounded-md border border-[#243c78]/30 bg-white px-4 py-2 text-[0.68rem] font-semibold tracking-[0.14em] text-[#243c78] transition-colors hover:bg-[#243c78] hover:text-white">
+                SOLICITAR INFORMACIÓN
+                <x-arrow-icon />
+            </a>
+
+            @auth
+                {{-- Si ya estás logueado, entra directo al dashboard --}}
+                <a href="{{ route('admin.dashboard') }}"
+                   class="inline-flex items-center gap-1.5 rounded-md bg-[#243c78] px-3.5 py-2 text-[0.68rem] font-bold tracking-[0.14em] text-white transition-colors hover:bg-[#1b2d5c]">
+                    PANEL ADMIN
+                </a>
+            @else
+                {{-- Si no has iniciado sesión --}}
+                <a href="{{ route('login') }}"
+                   title="Acceso administrativo"
+                   class="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold tracking-[0.14em] text-slate-500 transition-colors hover:text-[#243c78]">
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    INGRESAR
+                </a>
+            @endauth
+        </div>
+        
+        {{-- Botón hamburguesa para móvil --}}
+        
         <a href="{{ url('/') }}#contacto"
             class="grid h-11 w-11 place-items-center rounded-full bg-[#243c78] text-white md:hidden"
             aria-label="Ir a contacto">
