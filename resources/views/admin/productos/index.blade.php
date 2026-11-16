@@ -36,70 +36,70 @@
         @endif
     </form>
 
-    <div class="mt-6 overflow-x-auto rounded-md border border-slate-200 bg-white">
-        <table class="w-full text-left text-sm">
-            <thead class="bg-[#243c78] text-white">
-                <tr>
-                    <th class="px-4 py-2.5 font-semibold">Nombre</th>
-                    <th class="px-4 py-2.5 font-semibold">Categoría</th>
-                    <th class="px-4 py-2.5 font-semibold">Medidas</th>
-                    <th class="px-4 py-2.5 font-semibold">Estado</th>
-                    <th class="px-4 py-2.5"></th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-                @forelse ($productos as $producto)
-                    <tr class="odd:bg-[#f6f8fa]">
-                        <td class="px-4 py-2.5">
-                            <div class="flex items-center gap-3">
-                                @if ($producto->imagen)
-                                    <img src="{{ asset('images/' . $producto->imagen) }}" alt=""
-                                        class="h-10 w-10 shrink-0 rounded-md border border-slate-200 object-cover">
-                                @else
-                                    <div class="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-dashed border-slate-300 bg-[#f5f7fa]">
-                                        <span class="text-[0.6rem] font-semibold text-slate-400">Sin foto</span>
-                                    </div>
-                                @endif
-                                <span class="font-semibold text-[#172443]">{{ $producto->nombre }}</span>
-                            </div>
-                        </td>
-                        <td class="px-4 py-2.5 text-slate-600">{{ $producto->categoria->nombre }}</td>
-                        <td class="px-4 py-2.5 text-slate-600">{{ $producto->medidas_count }}</td>
-                        <td class="px-4 py-2.5">
-                            @if ($producto->activo)
-                                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Activo</span>
-                            @else
-                                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">Inactivo</span>
-                            @endif
-                        </td>
+    <div class="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_8px_28px_rgba(27,48,91,.06)]">
+        <div class="hidden items-center gap-4 border-b border-slate-200 bg-[#f6f8fa] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 md:flex">
+            <span class="w-12 shrink-0"></span>
+            <span class="min-w-0 flex-1">Producto</span>
+            <span class="w-40 shrink-0">Categoría</span>
+            <span class="w-24 shrink-0 text-center">Medidas</span>
+            <span class="w-16 shrink-0 text-center">Orden</span>
+            <span class="w-24 shrink-0">Estado</span>
+            <span class="w-44 shrink-0 text-right">Acciones</span>
+        </div>
 
-                        {{-- Acciones --}}
-                        <td class="px-4 py-2.5">
-                            <div class="flex items-center justify-end gap-2">
-                                <a href="{{ route('admin.productos.edit', $producto) }}"
-                                class="rounded-md border border-[#243c78] px-3 py-1.5 text-xs font-semibold text-[#243c78] transition-colors hover:bg-[#243c78] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#243c78]">
-                                    Editar
-                                </a>
+        <ul class="divide-y divide-slate-100">
+            @forelse ($productos as $producto)
+                <li class="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-3.5 transition-colors hover:bg-[#f6f8fa]">
+                    <div class="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-[#f5f7fa]">
+                        @if ($producto->imagen)
+                            <img src="{{ asset('images/' . $producto->imagen) }}" alt="{{ $producto->nombre }}"
+                                class="h-full w-full object-cover">
+                        @else
+                            <div class="grid h-full w-full place-items-center text-[0.55rem] font-semibold text-slate-400">Sin foto</div>
+                        @endif
+                    </div>
 
-                                <form method="POST" action="{{ route('admin.productos.destroy', $producto) }}"
-                                    onsubmit="return confirm('¿Eliminar este producto? También se eliminarán sus medidas.');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                            class="rounded-md border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
-                                        Eliminar
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="px-4 py-6 text-center text-slate-500">No hay productos todavía.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-bold text-[#172443]">{{ $producto->nombre }}</p>
+                        <p class="mt-0.5 truncate text-xs text-slate-500 md:hidden">
+                            {{ $producto->categoria->nombre }} · {{ $producto->medidas_count }} medidas · Orden {{ $producto->orden }}
+                        </p>
+                    </div>
+
+                    <p class="hidden w-40 shrink-0 truncate text-sm text-slate-600 md:block">{{ $producto->categoria->nombre }}</p>
+
+                    <p class="hidden w-24 shrink-0 text-center text-sm text-slate-600 md:block">{{ $producto->medidas_count }}</p>
+
+                    <p class="hidden w-16 shrink-0 text-center text-sm text-slate-600 md:block">{{ $producto->orden }}</p>
+
+                    <div class="hidden w-24 shrink-0 md:block">
+                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold
+                            {{ $producto->activo ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' : 'bg-slate-100 text-slate-500 ring-1 ring-slate-200' }}">
+                            {{ $producto->activo ? 'Activo' : 'Inactivo' }}
+                        </span>
+                    </div>
+
+                    <div class="flex w-full shrink-0 items-center justify-end gap-3 md:w-48">
+                        <a href="{{ route('admin.productos.edit', $producto) }}"
+                        class="inline-flex min-h-10 items-center rounded-md border border-[#243c78] px-4 text-sm font-semibold text-[#243c78] transition-colors hover:bg-[#243c78] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#243c78]">
+                            Editar
+                        </a>
+
+                        <form method="POST" action="{{ route('admin.productos.destroy', $producto) }}"
+                            onsubmit="return confirm('¿Eliminar este producto? También se eliminarán sus medidas.');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                    class="inline-flex min-h-10 items-center rounded-md border border-red-300 px-4 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+                                Eliminar
+                            </button>
+                        </form>
+                    </div>
+                </li>
+            @empty
+                <li class="px-5 py-10 text-center text-sm text-slate-500">No hay productos todavía.</li>
+            @endforelse
+        </ul>
     </div>
 
     <div class="mt-4">

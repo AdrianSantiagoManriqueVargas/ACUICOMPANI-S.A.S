@@ -25,71 +25,69 @@
         @endif
     </form>
 
-    <div class="mt-6 overflow-x-auto rounded-md border border-slate-200 bg-white">
-        <table class="w-full text-left text-sm">
-            <thead class="bg-[#243c78] text-white">
-                <tr>
-                    <th class="px-4 py-2.5 font-semibold">Nombre</th>
-                    <th class="px-4 py-2.5 font-semibold">Productos</th>
-                    <th class="px-4 py-2.5 font-semibold">Estado</th>
-                    <th class="px-4 py-2.5"></th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-                @forelse ($categorias as $categoria)
-                    <tr class="odd:bg-[#f6f8fa]">
-                        <td class="px-4 py-2.5">
-                            <div class="flex items-center gap-3">
-                                @if ($categoria->imagen)
-                                    <img src="{{ asset('images/' . $categoria->imagen) }}" alt=""
-                                        class="h-10 w-10 shrink-0 rounded-md border border-slate-200 object-cover">
-                                @else
-                                    <div class="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-dashed border-slate-300 bg-[#f5f7fa]">
-                                        <span class="text-[0.6rem] font-semibold text-slate-400">Sin foto</span>
-                                    </div>
-                                @endif
-                                <span class="font-semibold text-[#172443]">{{ $categoria->nombre }}</span>
-                            </div>
-                        </td>
-                        <td class="px-4 py-2.5 text-slate-600">{{ $categoria->productos()->count() }}</td>
-                        <td class="px-4 py-2.5">
-                            @if ($categoria->activo)
-                                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Activa</span>
-                            @else
-                                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">Inactiva</span>
-                            @endif
-                        </td>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        @forelse ($categorias as $categoria)
+            <article class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_8px_28px_rgba(27,48,91,.06)]">
+                <div class="relative h-44 bg-[#f5f7fa]">
+                    @if ($categoria->imagen)
+                        <img src="{{ asset('images/' . $categoria->imagen) }}" alt="{{ $categoria->nombre }}"
+                            class="h-full w-full object-cover">
+                    @else
+                        <div class="grid h-full place-items-center">
+                            <span class="text-sm font-semibold text-slate-400">Sin foto</span>
+                        </div>
+                    @endif
 
-                        {{-- Acciones --}}
-                        <td class="px-4 py-2.5">
-                            <div class="flex items-center justify-end gap-2">
-                                <a href="{{ route('admin.categorias.edit', $categoria) }}"
-                                class="rounded-md border border-[#243c78] px-3 py-1.5 text-xs font-semibold text-[#243c78] transition-colors hover:bg-[#243c78] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#243c78]">
-                                    Editar
-                                </a>
+                    <span class="absolute left-3 top-3 rounded-md bg-[#172443]/85 px-2.5 py-1 text-xs font-bold text-white">
+                        Orden {{ $categoria->orden }}
+                    </span>
 
-                                <form method="POST" action="{{ route('admin.categorias.destroy', $categoria) }}"
-                                    onsubmit="return confirm('¿Eliminar esta categoría? También se eliminarán sus productos y medidas.');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                            class="rounded-md border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
-                                        Eliminar
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="4" class="px-4 py-6 text-center text-slate-500">No hay categorías todavía.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                    <span class="absolute right-3 top-3 rounded-full px-3 py-1 text-xs font-semibold
+                        {{ $categoria->activo ? 'bg-emerald-600 text-white' : 'bg-slate-600 text-white' }}">
+                        {{ $categoria->activo ? 'Activa' : 'Inactiva' }}
+                    </span>
+                </div>
+
+                <div class="flex flex-1 flex-col p-6">
+                    <h2 class="text-lg font-bold text-[#172443]">{{ $categoria->nombre }}</h2>
+
+                    @if ($categoria->descripcion)
+                        <p class="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{{ $categoria->descripcion }}</p>
+                    @endif
+
+                    <p class="mt-3 text-sm font-semibold text-[#243c78]">
+                        {{ $categoria->productos_count }} {{ $categoria->productos_count === 1 ? 'producto' : 'productos' }}
+                    </p>
+
+                    <div class="mt-auto flex flex-wrap items-center gap-3 pt-6">
+                        <a href="{{ route('admin.categorias.edit', $categoria) }}"
+                        class="inline-flex min-h-10 items-center rounded-md border border-[#243c78] px-4 text-sm font-semibold text-[#243c78] transition-colors hover:bg-[#243c78] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#243c78]">
+                            Editar
+                        </a>
+
+                        <form method="POST" action="{{ route('admin.categorias.destroy', $categoria) }}"
+                            onsubmit="return confirm('¿Eliminar esta categoría? También se eliminarán sus productos y medidas.');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                    class="inline-flex min-h-10 items-center rounded-md border border-red-300 px-4 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+                                Eliminar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        @empty
+            <p class="col-span-full rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                No hay categorías todavía.
+            </p>
+        @endforelse
     </div>
 
+{{-- PAGINACION
     <div class="mt-4">
         {{ $categorias->links() }}
-    </div>
+    </div> 
+--}}
+
 @endsection 
