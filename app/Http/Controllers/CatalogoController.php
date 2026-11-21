@@ -15,9 +15,10 @@ class CatalogoController extends Controller
 
     public function show(string $slug)
     {
+        // Solo cargamos los productos activos (sin medidas, pues no se muestran aquí)
         $categoria = Categoria::activas()
             ->where('slug', $slug)
-            ->with(['productos' => fn ($query) => $query->activos()->with('medidas')])
+            ->with(['productos' => fn ($query) => $query->activos()])
             ->firstOrFail();
 
         return view('catalogo.show', compact('categoria'));
@@ -25,8 +26,11 @@ class CatalogoController extends Controller
 
     public function producto(string $categoriaSlug, string $productoSlug)
     {
-        $categoria = Categoria::activas()->where('slug', $categoriaSlug)->firstOrFail();
+        $categoria = Categoria::activas()
+            ->where('slug', $categoriaSlug)
+            ->firstOrFail();
 
+        // En la ficha técnica sí requerimos las medidas ordenadas
         $producto = $categoria->productos()
             ->activos()
             ->where('slug', $productoSlug)

@@ -23,25 +23,43 @@
     </section>
 
     {{-- Categorías --}}
-    <section class="bg-[#eef3f6] py-18 sm:py-20">
+    <section class="bg-[#eef3f6] py-14 sm:py-20">
         <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
             @if ($categorias->isEmpty())
-                <p class="text-base text-slate-600">Pronto publicaremos nuestro catálogo.</p>
+                <div class="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center">
+                    <p class="text-base font-semibold text-slate-700">Pronto publicaremos nuestro catálogo de productos.</p>
+                    <p class="mt-2 text-sm text-slate-500">¿Requieres una cotización inmediata? Contáctanos directamente.</p>
+                    <a href="https://wa.me/573143966768" target="_blank" rel="noopener"
+                       class="mt-5 inline-flex items-center gap-2 rounded-md bg-[#243c78] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1c3061]">
+                        Consultar por WhatsApp
+                    </a>
+                </div>
             @else
-                <div class="grid gap-5 md:grid-cols-2">
+                <div class="grid gap-6 md:grid-cols-2">
                     @foreach ($categorias as $categoria)
-                        <a href="{{ url('/catalogo/' . $categoria->slug) }}"
+                        <a href="{{ route('catalogo.show', $categoria->slug) }}"
                            class="group relative block overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_36px_rgba(27,48,91,.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#73a9c7] hover:shadow-[0_18px_42px_rgba(27,48,91,.12)]">
                             <div class="relative h-[220px] overflow-hidden bg-[#f5f7fa]">
                                 @if ($categoria->imagen)
                                     <img src="{{ asset('images/' . $categoria->imagen) }}"
                                          alt="{{ $categoria->nombre }}" loading="lazy"
                                          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]">
+                                    <div class="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(19,37,74,.46)_100%)]"></div>
+                                @else
+                                    <div class="grid h-full w-full place-items-center bg-[#f5f7fa] text-center">
+                                        <div>
+                                            <svg aria-hidden="true" class="mx-auto h-8 w-8 text-[#243c78]/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                                <path d="m21 15-5-5L5 21"/>
+                                            </svg>
+                                            <p class="mt-2 text-xs font-semibold text-[#243c78]/60">Sin imagen</p>
+                                        </div>
+                                    </div>
                                 @endif
-                                <div class="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(19,37,74,.46)_100%)]"></div>
                             </div>
                             <div class="p-7 sm:p-8">
-                                <h2 class="text-[1.8rem] font-bold text-[#20366f]">{{ $categoria->nombre }}</h2>
+                                <h2 class="text-2xl font-bold text-[#20366f] sm:text-[1.8rem]">{{ $categoria->nombre }}</h2>
                                 <p class="mt-2 text-sm leading-6 text-slate-600">{{ $categoria->descripcion }}</p>
                                 <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[#e5322d]">
                                     VER PRODUCTOS

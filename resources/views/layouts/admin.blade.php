@@ -7,21 +7,73 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="min-h-screen bg-[#f6f8fa] text-[#172443]">
+    {{-- Header administrativo moderno y táctil --}}
     <header class="border-b border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 sm:px-8">
-            <span class="text-sm font-bold">Acuicompani · Panel administrativo</span>
+        {{-- Barra superior: Logo, Usuario y Salir --}}
+        <div class="mx-auto flex max-w-[1240px] items-center justify-between px-4 py-3 sm:px-8">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
+                <span class="grid h-8 w-8 place-items-center rounded-md bg-[#243c78] text-white font-bold text-xs">
+                    AC
+                </span>
+                <span class="text-sm font-bold text-[#172443] sm:text-base">
+                    Acuicompani <span class="hidden text-xs font-normal text-slate-500 sm:inline">· Panel de Control</span>
+                </span>
+            </a>
 
-            <nav class="flex items-center gap-6">
-                <a href="{{ route('admin.categorias.index') }}" class="text-sm font-semibold text-[#172443] transition-colors hover:text-[#243c78]">Categorías</a>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('catalogo.index') }}" target="_blank" rel="noopener"
+                   class="hidden items-center gap-1.5 rounded-md border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 sm:inline-flex">
+                    Ver web ↗
+                </a>
 
-                <a href="{{ route('admin.productos.index') }}" class="text-sm font-semibold text-[#172443] transition-colors hover:text-[#243c78]">Productos</a>
+                <span class="hidden text-xs text-slate-400 sm:inline">|</span>
+
+                <span class="hidden text-xs font-semibold text-slate-600 md:inline">
+                    {{ auth()->user()->name }}
+                </span>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="text-sm font-semibold text-slate-500 transition-colors hover:text-[#e5322d]">
+                    <button type="submit" 
+                            class="rounded-md border border-red-200 bg-red-50/50 px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-100">
                         Cerrar sesión
                     </button>
                 </form>
+            </div>
+        </div>
+
+        {{-- Barra inferior: Pestañas de navegación con estados activos --}}
+        <div class="border-t border-slate-100 bg-[#fbfcfd]">
+            <nav class="mx-auto flex max-w-[1240px] gap-2 overflow-x-auto px-4 py-1.5 sm:px-8">
+                {{-- 1. Dashboard / Inicio --}}
+                <a href="{{ route('admin.dashboard') }}"
+                   class="inline-flex shrink-0 items-center gap-2 rounded-md px-3.5 py-2 text-xs font-bold transition-colors sm:text-sm
+                          {{ request()->routeIs('admin.dashboard') ? 'bg-[#243c78] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-[#172443]' }}">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Inicio
+                </a>
+
+                {{-- 2. Categorías --}}
+                <a href="{{ route('admin.categorias.index') }}"
+                   class="inline-flex shrink-0 items-center gap-2 rounded-md px-3.5 py-2 text-xs font-bold transition-colors sm:text-sm
+                          {{ request()->routeIs('admin.categorias.*') ? 'bg-[#243c78] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-[#172443]' }}">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                    </svg>
+                    Categorías
+                </a>
+
+                {{-- 3. Productos --}}
+                <a href="{{ route('admin.productos.index') }}"
+                   class="inline-flex shrink-0 items-center gap-2 rounded-md px-3.5 py-2 text-xs font-bold transition-colors sm:text-sm
+                          {{ request()->routeIs('admin.productos.*') ? 'bg-[#243c78] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-[#172443]' }}">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                    Productos
+                </a>
             </nav>
         </div>
     </header>

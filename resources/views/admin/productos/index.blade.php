@@ -29,7 +29,7 @@
             Filtrar
         </button>
 
-        @if(request('buscar') || request('categoria_id'))
+        @if(request('buscar') || request('categoria_id') || request('filtro'))
             <a href="{{ route('admin.productos.index') }}" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
                 Limpiar
             </a>

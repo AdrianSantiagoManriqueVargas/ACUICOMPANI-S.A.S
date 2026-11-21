@@ -99,8 +99,8 @@
             <div class="grid gap-5 sm:grid-cols-2">
                 @foreach ($areas as $area)
                     <article class="group grid overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_36px_rgba(27,48,91,.06)] sm:grid-cols-[180px_1fr]">
-                        @if ($area['imagen'])
-                            <img src="{{ asset('images/' . $area['imagen']) }}" alt="" loading="lazy"
+                        @if ($area->imagen)
+                            <img src="{{ asset('images/' . $area->imagen) }}" alt="{{ $area->nombre }}" loading="lazy"
                                 class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] sm:h-full">
                         @else
                             <div class="grid h-52 w-full place-items-center border-b-2 border-dashed border-[#243c78]/25 bg-[#f5f7fa] text-center sm:h-full sm:border-r-2 sm:border-b-0">
@@ -110,13 +110,13 @@
                                         <circle cx="9" cy="11" r="2" />
                                         <path d="m21 16-5-5-8 8" />
                                     </svg>
-                                    <p class="mt-2 text-xs font-semibold text-[#243c78]/60">Espacio para foto</p>
+                                    <p class="mt-2 text-xs font-semibold text-[#243c78]/60">Sin imagen</p>
                                 </div>
                             </div>
                         @endif
                         <div class="p-7">
-                            <h3 class="text-xl font-bold text-[#20366f]">{{ $area['titulo'] }}</h3>
-                            <p class="mt-3 text-sm leading-6 text-slate-600">{{ $area['descripcion'] }}</p>
+                            <h3 class="text-xl font-bold text-[#20366f]">{{ $area->nombre }}</h3>
+                            <p class="mt-3 text-sm leading-6 text-slate-600">{{ $area->descripcion }}</p>
                         </div>
                     </article>
                 @endforeach

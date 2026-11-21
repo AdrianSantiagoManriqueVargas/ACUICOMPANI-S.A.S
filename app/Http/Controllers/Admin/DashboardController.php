@@ -25,6 +25,14 @@ class DashboardController extends Controller
             'productos_sin_medidas' => Producto::doesntHave('medidas')->count(),
         ];
 
-        return view('admin.dashboard', compact('resumen', 'alertas'));
+        $ultimosProductos = Producto::with('categoria')
+            ->latest('updated_at')
+            ->take(5)
+            ->get();
+
+        $categoriasConteo = Categoria::withCount('productos')->orderBy('order')->get();
+
+        return view('admin.dashboard', compact('resumen', 'alertas', 'ultimosProductos', 'categoriasConteo'));
     }
+
 }

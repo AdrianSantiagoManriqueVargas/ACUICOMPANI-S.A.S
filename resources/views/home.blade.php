@@ -72,12 +72,12 @@
             </div>
 
             <div class="grid gap-6 sm:grid-cols-2">
-                @foreach ($soluciones as $solucion)
+                @foreach ($soluciones as $index => $solucion)
                     <article class="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_8px_28px_rgba(27,48,91,.07)]">
                         <div class="relative h-56 overflow-hidden bg-[#f5f7fa]">
-                            @if ($solucion['imagen'])
-                                <img src="{{ asset('images/' . $solucion['imagen']) }}"
-                                    alt="{{ $solucion['alt'] }}" loading="lazy"
+                            @if ($solucion->imagen)
+                                <img src="{{ asset('images/' . $solucion->imagen) }}"
+                                    alt="{{ $solucion->nombre }}" loading="lazy"
                                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
                             @else
                                 <div class="grid h-full place-items-center">
@@ -85,12 +85,12 @@
                                 </div>
                             @endif
                             <span class="absolute left-5 bottom-5 inline-block rounded bg-[#172443]/80 px-3 py-1 text-[0.65rem] font-bold tracking-[0.18em] text-white">
-                                {{ $solucion['numero'] }}
+                                0{{ $index + 1 }}
                             </span>
                         </div>
                         <div class="flex flex-1 flex-col p-7 sm:p-8">
-                            <h3 class="text-xl font-bold text-[#20366f]">{{ $solucion['nombre'] }}</h3>
-                            <p class="mt-3 flex-1 text-sm leading-7 text-slate-600">{{ $solucion['descripcion'] }}</p>
+                            <h3 class="text-xl font-bold text-[#20366f]">{{ $solucion->nombre }}</h3>
+                            <p class="mt-3 flex-1 text-sm leading-7 text-slate-600">{{ $solucion->descripcion }}</p>
                             <div class="mt-6 h-px w-12 bg-[#e5322d]"></div>
                         </div>
                     </article>
@@ -118,20 +118,50 @@
                 </div>
 
                 <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2">
-                    @foreach ($valores as $valor)
-                        <article class="relative border-t border-[#243c78]/15 pt-6">
-                            <span class="mb-5 grid h-11 w-11 place-items-center rounded-lg bg-[#e9eefb] text-[#31528f]">
-                                <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none"
-                                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    {!! $valor['icono'] !!}
-                                </svg>
-                            </span>
-                            <h3 class="text-lg font-bold text-[#20366f]">{{ $valor['titulo'] }}</h3>
-                            <p class="mt-3 text-sm leading-6 font-normal text-slate-600">{{ $valor['descripcion'] }}</p>
-                        </article>
-                    @endforeach
+                    {{-- Valor 1 --}}
+                    <article class="relative border-t border-[#243c78]/15 pt-6">
+                        <span class="mb-5 grid h-11 w-11 place-items-center rounded-lg bg-[#e9eefb] text-[#31528f]">
+                            <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" />
+                            </svg>
+                        </span>
+                        <h3 class="text-lg font-bold text-[#20366f]">Innovación sostenible</h3>
+                        <p class="mt-3 text-sm leading-6 font-normal text-slate-600">Integración de energía solar y tecnología para optimizar procesos hídricos y acuícolas.</p>
+                    </article>
+
+                    {{-- Valor 2 --}}
+                    <article class="relative border-t border-[#243c78]/15 pt-6">
+                        <span class="mb-5 grid h-11 w-11 place-items-center rounded-lg bg-[#e9eefb] text-[#31528f]">
+                            <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3 5 6v5c0 4.8 2.8 8 7 10 4.2-2 7-5.2 7-10V6Z" /><path d="m9.5 12 1.7 1.7 3.5-4" />
+                            </svg>
+                        </span>
+                        <h3 class="text-lg font-bold text-[#20366f]">Calidad y garantía</h3>
+                        <p class="mt-3 text-sm leading-6 font-normal text-slate-600">Estándares rigurosos en soldadura e instalación de geomembranas y equipos.</p>
+                    </article>
+
+                    {{-- Valor 3 --}}
+                    <article class="relative border-t border-[#243c78]/15 pt-6">
+                        <span class="mb-5 grid h-11 w-11 place-items-center rounded-lg bg-[#e9eefb] text-[#31528f]">
+                            <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3Z" />
+                            </svg>
+                        </span>
+                        <h3 class="text-lg font-bold text-[#20366f]">Compromiso ambiental</h3>
+                        <p class="mt-3 text-sm leading-6 font-normal text-slate-600">Promoción del uso eficiente del agua y energías limpias.</p>
+                    </article>
+
+                    {{-- Valor 4 --}}
+                    <article class="relative border-t border-[#243c78]/15 pt-6">
+                        <span class="mb-5 grid h-11 w-11 place-items-center rounded-lg bg-[#e9eefb] text-[#31528f]">
+                            <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.7 2.7-3-3Z" /><path d="m5.5 18.5 1-1" />
+                            </svg>
+                        </span>
+                        <h3 class="text-lg font-bold text-[#20366f]">Acompañamiento técnico</h3>
+                        <p class="mt-3 text-sm leading-6 font-normal text-slate-600">Asesoría personalizada para asegurar el éxito operativo de cada cliente.</p>
+                    </article>
                 </div>
-            </div>
 
             <div class="relative mt-16 overflow-hidden rounded-xl bg-[#20366f] px-7 py-9 shadow-[0_18px_48px_rgba(31,54,111,.18)] sm:px-10 lg:px-12">
                 <div class="absolute inset-0 bg-[linear-gradient(110deg,rgba(32,54,111,.98)_0%,rgba(42,74,137,.92)_58%,rgba(103,164,194,.72)_100%)]"></div>
