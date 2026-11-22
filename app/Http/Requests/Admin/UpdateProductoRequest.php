@@ -20,9 +20,21 @@ class UpdateProductoRequest extends FormRequest
                 'required', 'string', 'max:255',
                 Rule::unique('productos', 'nombre')->ignore($this->route('producto')),
             ],
-            'descripcion' => ['nullable', 'string'],
-            'imagen' => ['nullable', 'image', 'max:4096'],
+            'descripcion' => ['nullable', 'string', 'max:2000'],
+            'imagen' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
             'orden' => ['nullable', 'integer', 'min:0'],
+            'activo' => ['nullable', 'boolean'],
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'categoria_id' => 'categoría',
+            'nombre' => 'nombre del producto',
+            'descripcion' => 'descripción',
+            'imagen' => 'imagen',
+            'orden' => 'orden',
         ];
     }
 }

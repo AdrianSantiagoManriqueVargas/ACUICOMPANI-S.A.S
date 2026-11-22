@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
+use App\Services\ImagenService;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Producto extends Model
 {
@@ -20,15 +23,27 @@ class Producto extends Model
     {
         return [
             'activo' => 'boolean',
+            'orden' => 'integer',
+            'categoria_id' => 'integer',
         ];
     }
 
-    public function categoria()
+    /**
+     * Limpieza automática de imagen física al eliminar un producto.
+     */
+    protected static function booted(): void
+    {
+        static::deleting(function (Producto $producto) {
+            app(ImagenService::class)->eliminar($producto->imagen);
+        });
+    }
+
+    public function categoria(): BelongsTo
     {
         return $this->belongsTo(Categoria::class);
     }
 
-    public function medidas()
+    public function medidas(): HasMany
     {
         return $this->hasMany(Medida::class)->orderBy('orden');
     }

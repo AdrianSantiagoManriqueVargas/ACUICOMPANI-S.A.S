@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Services\ImagenService;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Categoria extends Model
 {
@@ -19,10 +21,29 @@ class Categoria extends Model
     {
         return [
             'activo' => 'boolean',
+            'orden' => 'integer',
         ];
     }
 
-    public function productos()
+    /**
+     * Limpieza automática de imágenes al eliminar una categoría.
+     */
+    protected static function booted(): void
+    {
+        static::deleting(function (Categoria $categoria) {
+            $imagenes = app(ImagenService::class);
+
+            // 1. Eliminar imágenes de todos los productos que pertenecían a esta categoría
+            foreach ($categoria->productos as $producto) {
+                $imagenes->eliminar($producto->imagen);
+            }
+
+            // 2. Eliminar la imagen propia de la categoría
+            $imagenes->eliminar($categoria->imagen);
+        });
+    }
+
+    public function productos(): HasMany
     {
         return $this->hasMany(Producto::class);
     }

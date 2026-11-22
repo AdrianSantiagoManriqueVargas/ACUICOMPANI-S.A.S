@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Medida extends Model
 {
@@ -14,7 +15,17 @@ class Medida extends Model
         'orden',
     ];
 
-    public function producto()
+    protected function casts(): array
+    {
+        return [
+            'diametro' => 'decimal:2',
+            'capacidad' => 'decimal:2',
+            'orden' => 'integer',
+            'producto_id' => 'integer',
+        ];
+    }
+
+    public function producto(): BelongsTo
     {
         return $this->belongsTo(Producto::class);
     }

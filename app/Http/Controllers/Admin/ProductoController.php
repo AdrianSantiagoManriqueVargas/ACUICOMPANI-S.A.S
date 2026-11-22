@@ -71,7 +71,7 @@ class ProductoController extends Controller
         $data['activo'] = $request->boolean('activo');
 
         if ($request->hasFile('imagen')) {
-            $this->imagenes->eliminar($producto->imagen); // Borra la anterior si existía
+            $this->imagenes->eliminar($producto->imagen);
             $data['imagen'] = $this->imagenes->guardar($request->file('imagen'), $data['slug']);
         }
 
@@ -82,9 +82,9 @@ class ProductoController extends Controller
 
     public function destroy(Producto $producto)
     {
-        $this->imagenes->eliminar($producto->imagen);
+        // El hook deleting del modelo Producto elimina su imagen física automáticamente
         $producto->delete();
 
-        return redirect()->route('admin.productos.index')->with('mensaje', 'Producto eliminado.');
+        return redirect()->route('admin.productos.index')->with('mensaje', 'Producto eliminado correctamente.');
     }
 }

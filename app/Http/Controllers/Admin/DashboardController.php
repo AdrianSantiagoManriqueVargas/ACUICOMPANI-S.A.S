@@ -11,7 +11,6 @@ class DashboardController extends Controller
 {
     public function index()
     {
-
         $resumen = [
             'categorias' => Categoria::count(),
             'categorias_activas' => Categoria::where('activo', true)->count(),
@@ -30,9 +29,11 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        $categoriasConteo = Categoria::withCount('productos')->orderBy('order')->get();
+        // Corregido: 'orden' en lugar de 'order'
+        $categoriasConteo = Categoria::withCount('productos')
+            ->orderBy('orden')
+            ->get();
 
         return view('admin.dashboard', compact('resumen', 'alertas', 'ultimosProductos', 'categoriasConteo'));
     }
-
 }

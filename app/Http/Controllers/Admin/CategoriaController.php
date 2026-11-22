@@ -18,7 +18,13 @@ class CategoriaController extends Controller
 
     public function index(Request $request)
     {
-        $categorias = Categoria::withCount('productos')->orderBy('orden')->get();
+        $categorias = Categoria::withCount('productos')
+            ->when($request->filled('buscar'), function ($query) use ($request) {
+                $query->where('nombre', 'like', '%' . $request->buscar . '%')
+                      ->orWhere('descripcion', 'like', '%' . $request->buscar . '%');
+            })
+            ->orderBy('orden')
+            ->get();
 
         return view('admin.categorias.index', compact('categorias'));
     }
@@ -55,7 +61,7 @@ class CategoriaController extends Controller
         $data['activo'] = $request->boolean('activo');
 
         if ($request->hasFile('imagen')) {
-            $this->imagenes->eliminar($categoria->imagen); // Borra la anterior si existía
+            $this->imagenes->eliminar($categoria->imagen); // Borra la imagen previa
             $data['imagen'] = $this->imagenes->guardar($request->file('imagen'), $data['slug']);
         }
 
@@ -66,9 +72,10 @@ class CategoriaController extends Controller
 
     public function destroy(Categoria $categoria)
     {
-        $this->imagenes->eliminar($categoria->imagen);
+        // El hook deleting del modelo Categoria borra automáticamente su imagen
+        // y las imágenes de todos sus productos asociados.
         $categoria->delete();
 
-        return redirect()->route('admin.categorias.index')->with('mensaje', 'Categoría eliminada.');
+        return redirect()->route('admin.categorias.index')->with('mensaje', 'Categoría y sus productos asociados eliminados correctamente.');
     }
 }

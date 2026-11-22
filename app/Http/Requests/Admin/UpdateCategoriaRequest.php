@@ -19,9 +19,20 @@ class UpdateCategoriaRequest extends FormRequest
                 'required', 'string', 'max:255',
                 Rule::unique('categorias', 'nombre')->ignore($this->route('categoria')),
             ],
-            'descripcion' => ['nullable', 'string'],
-            'imagen' => ['nullable', 'image', 'max:4096'],
+            'descripcion' => ['nullable', 'string', 'max:1000'],
+            'imagen' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
             'orden' => ['nullable', 'integer', 'min:0'],
+            'activo' => ['nullable', 'boolean'],
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'nombre' => 'nombre de la categoría',
+            'descripcion' => 'descripción',
+            'imagen' => 'imagen',
+            'orden' => 'orden',
         ];
     }
 }
