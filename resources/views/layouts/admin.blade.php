@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Panel administrativo | Acuicompani S.A.S')</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    {{-- Favicon SVG corporativo (Pececito Acuicompani) --}}
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 </head>
 <body class="min-h-screen bg-[#f6f8fa] text-[#172443]">
     {{-- Header administrativo moderno y táctil --}}
@@ -28,9 +31,13 @@
 
                 <span class="hidden text-xs text-slate-400 sm:inline">|</span>
 
-                <span class="hidden text-xs font-semibold text-slate-600 md:inline">
-                    {{ auth()->user()->name }}
-                </span>
+                <a href="{{ route('admin.perfil.edit') }}" 
+                class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#243c78] {{ request()->routeIs('admin.perfil.*') ? 'bg-slate-100 text-[#243c78] font-bold' : '' }}">
+                    <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <span>{{ auth()->user()->name }}</span>
+                </a>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

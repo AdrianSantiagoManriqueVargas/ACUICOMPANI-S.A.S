@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Transiciones Corporativas y Fluidez B2B - Acuicompani
+   ========================================================================== */
+
+/* 1. Transición suave entre páginas (Nativo en Chrome, Edge, Brave) */
+@view-transition {
+    navigation: auto;
+}
+
+/* 2. Desplazamiento fluido */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 3. Animación de entrada suave del contenido */
+@keyframes pageEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-page {
+    animation: pageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 4. Micro-interacción táctil sobria en botones (sensación de pulsado físico) */
+button:active, 
+a.inline-flex:active {
+    transform: scale(0.985);
+}
+
+/* 5. Accesibilidad para usuarios con sensibilidad de movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .animate-page {
+        animation: none;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+}

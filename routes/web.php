@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Admin\CategoriaController;
 use App\Http\Controllers\Admin\ProductoController;
 use App\Http\Controllers\Admin\MedidaController;
+use App\Http\Controllers\Admin\PerfilController;
 
 
 Route::get('/login', [AuthenticatedSessionController::class, 'create'])->middleware('guest')->name('login');
@@ -36,6 +37,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/productos/{producto}/medidas', [MedidaController::class, 'store'])->name('medidas.store');
     Route::put('/productos/{producto}/medidas/{medida}', [MedidaController::class, 'update'])->name('medidas.update')->scopeBindings();
     Route::delete('/productos/{producto}/medidas/{medida}', [MedidaController::class, 'destroy'])->name('medidas.destroy')->scopeBindings();
+
+    Route::get('/perfil', [PerfilController::class, 'edit'])->name('perfil.edit');
+    Route::put('/perfil', [PerfilController::class, 'update'])->name('perfil.update');
 });
 
 Route::get('/', [HomeController::class, 'index'])->name('inicio');
