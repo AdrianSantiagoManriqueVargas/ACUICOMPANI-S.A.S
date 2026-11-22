@@ -47,9 +47,11 @@
         </nav>
 
         {{-- Botones derecha (>= 1024px) --}}
+        {{-- Botón Desktop: WhatsApp directo --}}
         <div class="hidden items-center gap-4 lg:flex shrink-0">
-            <a href="mailto:acuicompani@gmail.com"
-                class="inline-flex items-center gap-2 rounded-md border border-[#243c78]/30 bg-white px-3.5 py-2 text-[0.68rem] font-bold tracking-[0.12em] text-[#243c78] transition-colors hover:bg-[#243c78] hover:text-white">
+            <a href="https://wa.me/573143966768?text={{ urlencode('Hola Acuicompani, solicito información sobre sus productos y servicios.') }}"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 rounded-md border border-[#243c78]/30 bg-white px-3.5 py-2 text-[0.68rem] font-bold tracking-[0.12em] text-[#243c78] transition-colors hover:bg-[#243c78] hover:text-white">
                 SOLICITAR INFORMACIÓN
                 <x-arrow-icon />
             </a>
@@ -71,9 +73,9 @@
             @endauth
         </div>
 
-        {{-- Botón menú para móvil y pantallas medianas (< 1024px) --}}
-        <button type="button" 
-                onclick="document.getElementById('menu-movil').classList.toggle('hidden')"
+        {{-- Botón menú móvil con ID semántico (sin onclick en línea) --}}
+        <button id="btn-menu-movil"
+                type="button" 
                 class="grid h-10 w-10 place-items-center rounded-md border border-slate-200 bg-slate-50 text-[#243c78] lg:hidden hover:bg-slate-100"
                 aria-label="Abrir menú de navegación">
             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -109,7 +111,8 @@
         </ul>
 
         <div class="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5">
-            <a href="mailto:acuicompani@gmail.com"
+            <a href="https://wa.me/573143966768?text={{ urlencode('Hola Acuicompani, solicito información sobre sus productos y servicios.') }}"
+               target="_blank" rel="noopener"
                class="flex items-center justify-center gap-2 rounded-md bg-[#e5322d] py-3 text-xs font-bold tracking-widest text-white shadow-sm">
                 SOLICITAR INFORMACIÓN
                 <x-arrow-icon />

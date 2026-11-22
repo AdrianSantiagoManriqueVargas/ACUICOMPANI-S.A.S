@@ -73,7 +73,8 @@
 
             <div class="grid gap-6 sm:grid-cols-2">
                 @foreach ($soluciones as $index => $solucion)
-                    <article class="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_8px_28px_rgba(27,48,91,.07)]">
+                    <a href="{{ route('catalogo.show', $solucion->slug) }}"
+                       class="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_8px_28px_rgba(27,48,91,.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#73a9c7]">
                         <div class="relative h-56 overflow-hidden bg-[#f5f7fa]">
                             @if ($solucion->imagen)
                                 <img src="{{ asset('images/' . $solucion->imagen) }}"
@@ -89,11 +90,14 @@
                             </span>
                         </div>
                         <div class="flex flex-1 flex-col p-7 sm:p-8">
-                            <h3 class="text-xl font-bold text-[#20366f]">{{ $solucion->nombre }}</h3>
+                            <h3 class="text-xl font-bold text-[#20366f] group-hover:text-[#e5322d] transition-colors">{{ $solucion->nombre }}</h3>
                             <p class="mt-3 flex-1 text-sm leading-7 text-slate-600">{{ $solucion->descripcion }}</p>
-                            <div class="mt-6 h-px w-12 bg-[#e5322d]"></div>
+                            <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[#e5322d]">
+                                VER PRODUCTOS
+                                <x-arrow-icon />
+                            </span>
                         </div>
-                    </article>
+                    </a>
                 @endforeach
             </div>
 
@@ -161,22 +165,26 @@
                         <h3 class="text-lg font-bold text-[#20366f]">Acompañamiento técnico</h3>
                         <p class="mt-3 text-sm leading-6 font-normal text-slate-600">Asesoría personalizada para asegurar el éxito operativo de cada cliente.</p>
                     </article>
-                </div>
+                </div> {{-- Cierra los 4 valores --}}
+            </div> {{-- Cierra la cuadrícula de 2 columnas --}}
 
+            {{-- Banner CTA que ahora sí abarca todo el ancho completo --}}
             <div class="relative mt-16 overflow-hidden rounded-xl bg-[#20366f] px-7 py-9 shadow-[0_18px_48px_rgba(31,54,111,.18)] sm:px-10 lg:px-12">
                 <div class="absolute inset-0 bg-[linear-gradient(110deg,rgba(32,54,111,.98)_0%,rgba(42,74,137,.92)_58%,rgba(103,164,194,.72)_100%)]"></div>
                 <div class="absolute -right-24 -top-20 h-60 w-60 skew-x-[-12deg] border-l-[24px] border-white/10 bg-white/[0.04]"></div>
+                
                 <div class="relative flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
-                    <h3 class="max-w-[650px] text-2xl leading-tight font-bold text-white sm:text-3xl">
+                    <h3 class="max-w-[650px] text-2xl font-bold text-white sm:text-3xl">
                         ¿Desea conocer más sobre nuestros productos?
                     </h3>
-                    <a href="{{ url('/catalogo') }}"
-                       class="inline-flex min-h-13 shrink-0 items-center justify-center gap-3 rounded-md bg-[#e5322d] px-6 text-xs font-bold tracking-[0.12em] text-white shadow-[0_10px_24px_rgba(12,27,62,.2)] transition-transform hover:-translate-y-0.5">
+                    <a href="{{ route('catalogo.index') }}"
+                       class="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-3 rounded-md bg-[#e5322d] px-6 text-xs font-bold tracking-[0.12em] text-white shadow-[0_10px_24px_rgba(12,27,62,.2)] transition-transform hover:-translate-y-0.5">
                         EXPLORAR CATÁLOGO
                         <x-arrow-icon />
                     </a>
                 </div>
             </div>
-        </div>
+
+        </div> {{-- Cierra el contenedor central --}}
     </section>
 @endsection
