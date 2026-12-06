@@ -35,11 +35,11 @@
                     </a>
                 </div>
             @else
-                <div class="grid gap-6 md:grid-cols-2">
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($categorias as $categoria)
                         <a href="{{ route('catalogo.show', $categoria->slug) }}"
-                           class="group relative block overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_36px_rgba(27,48,91,.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#73a9c7] hover:shadow-[0_18px_42px_rgba(27,48,91,.12)]">
-                            <div class="relative h-[220px] overflow-hidden bg-[#f5f7fa]">
+                           class="group relative flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_36px_rgba(27,48,91,.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#73a9c7] hover:shadow-[0_18px_42px_rgba(27,48,91,.12)]">
+                            <div class="relative h-48 overflow-hidden bg-[#f5f7fa]">
                                 @if ($categoria->imagen)
                                     <img src="{{ asset('images/' . $categoria->imagen) }}"
                                          alt="{{ $categoria->nombre }}" loading="lazy"
@@ -58,10 +58,10 @@
                                     </div>
                                 @endif
                             </div>
-                            <div class="p-7 sm:p-8">
-                                <h2 class="text-2xl font-bold text-[#20366f] sm:text-[1.8rem]">{{ $categoria->nombre }}</h2>
-                                <p class="mt-2 text-sm leading-6 text-slate-600">{{ $categoria->descripcion }}</p>
-                                <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[#e5322d]">
+                            <div class="flex flex-1 flex-col p-6">
+                                <h2 class="text-xl font-bold text-[#20366f]">{{ $categoria->nombre }}</h2>
+                                <p class="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{{ $categoria->descripcion }}</p>
+                                <span class="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-bold tracking-[0.12em] text-[#e5322d]">
                                     VER PRODUCTOS
                                     <x-arrow-icon />
                                 </span>

@@ -3,36 +3,35 @@
 namespace Database\Seeders;
 
 use App\Models\Categoria;
-use App\Models\Producto;
 use App\Models\Medida;
+use App\Models\Producto;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
 
 class CatalogoOficialSeeder extends Seeder
 {
     public function run(): void
     {
-
-        Categoria::all()->each->delete();
-
-        // 1. Categoría: Tanques Tipo Australiano
+        // =====================================================================
+        // 1. TANQUES TIPO AUSTRALIANO (ARMOTANQUES) - Visible en Home (#1)
+        // =====================================================================
         $catArmotanques = Categoria::updateOrCreate(
             ['slug' => 'tanques-tipo-australiano'],
             [
                 'nombre' => 'Tanques Tipo Australiano (Armotanques)',
                 'descripcion' => 'Soluciones modulares de ingeniería en lámina de acero galvanizado (calibres 14, 16 y 18) con recubrimiento interior en geomembrana de 0.8 mm. Diseñados bajo normas NSR-10 y AWWA D103-97 para almacenamiento de agua y proyectos acuícolas.',
+                'imagen' => 'tanque-1-anillo.jpeg',
                 'orden' => 1,
                 'activo' => true,
             ]
         );
 
-        // 1.1 Producto: 1 Anillo
         $prod1 = Producto::updateOrCreate(
             ['slug' => 'tanque-de-un-anillo-sin-techo'],
             [
                 'categoria_id' => $catArmotanques->id,
                 'nombre' => 'Tanque de Un Anillo sin Techo (Altura: 1.20 m)',
-                'descripcion' => 'Estructura modular en lámina corrugada de acero galvanizado con altura de 1.20 metros. Incluye recubrimiento en geomembrana de alta densidad, tornillería galvanizada y 2 acoples de salida de Ø 2 pulgadas. Diseñado para reserva hídrica y piscicultura.',
+                'descripcion' => 'Estructura modular en lámina corrugada de acero galvanizado con altura de 1.20 metros. Incluye recubrimiento en geomembrana de alta densidad, tornillería galvanizada y 2 acoples de salida de Ø 2 pulgadas.',
+                'imagen' => 'tanque-1-anillo.jpeg',
                 'orden' => 1,
                 'activo' => true,
             ]
@@ -59,13 +58,13 @@ class CatalogoOficialSeeder extends Seeder
             ['diametro' => 19.38, 'capacidad' => 338900],
         ]);
 
-        // 1.2 Producto: 2 Anillos
         $prod2 = Producto::updateOrCreate(
             ['slug' => 'tanque-de-dos-anillos-sin-techo'],
             [
                 'categoria_id' => $catArmotanques->id,
                 'nombre' => 'Tanque de Dos Anillos sin Techo (Altura: 2.30 m)',
                 'descripcion' => 'Tanque tipo australiano con 2 anillos superpuestos alcanzando 2.30 metros de altura. Excelente relación costo-volumen por metro cuadrado para almacenamiento de agua cruda o recirculación acuícola.',
+                'imagen' => 'tanque-2-anillos.jpeg',
                 'orden' => 2,
                 'activo' => true,
             ]
@@ -85,7 +84,6 @@ class CatalogoOficialSeeder extends Seeder
             ['diametro' => 10.43, 'capacidad' => 187900],
         ]);
 
-        // 1.3 Producto: 3 Anillos
         $prod3 = Producto::updateOrCreate(
             ['slug' => 'tanque-de-tres-anillos-sin-techo'],
             [
@@ -109,7 +107,6 @@ class CatalogoOficialSeeder extends Seeder
             ['diametro' => 8.94, 'capacidad' => 207000],
         ]);
 
-        // 1.4 Producto: 4 Anillos
         $prod4 = Producto::updateOrCreate(
             ['slug' => 'tanque-de-cuatro-anillos-sin-techo'],
             [
@@ -131,24 +128,27 @@ class CatalogoOficialSeeder extends Seeder
             ['diametro' => 8.20, 'capacidad' => 232000],
         ]);
 
-        // 2. Categoría: Estanques en Platina y Geomembrana
+        // =====================================================================
+        // 2. ESTANQUES EN PLATINA Y GEOMEMBRANA - Visible en Home (#2)
+        // =====================================================================
         $catPlatina = Categoria::updateOrCreate(
             ['slug' => 'estanques-en-platina-y-geomembrana'],
             [
                 'nombre' => 'Estanques en Platina y Geomembrana',
-                'descripcion' => 'Estanques circulares con estructura en platina y ángulo de 1.1/2" x 1/8", recubiertos con geomembrana HDPE calibre 40 (1.0 mm de espesor). Solución estándar para piscicultura intensiva (Tilapia, Trucha, Cachama).',
+                'descripcion' => 'Estanques circulares con estructura en platina y ángulo de 1.1/2" x 1/8", recubiertos con geomembrana HDPE calibre 40 (1.0 mm). Solución estándar para piscicultura intensiva.',
+                'imagen' => 'estanque-platina.jpeg',
                 'orden' => 2,
                 'activo' => true,
             ]
         );
 
-        // 2.1 Producto: Estanque Platina
         $prodPlatina = Producto::updateOrCreate(
             ['slug' => 'estanque-circular-en-platina-y-geomembrana'],
             [
                 'categoria_id' => $catPlatina->id,
                 'nombre' => 'Estanque Circular en Platina y Geomembrana HDPE',
-                'descripcion' => 'Estanques portátiles y modulares elaborados en platina y ángulo metálico de 1.1/2" x 1/8", con recubrimiento en geomembrana de polietileno de alta densidad (HDPE) calibre 40 (1.0 mm). Cada estanque incluye su respectivo sistema de drenaje para recambio de agua.',
+                'descripcion' => 'Estanques portátiles y modulares elaborados en platina y ángulo metálico de 1.1/2" x 1/8", con recubrimiento en geomembrana de polietileno de alta densidad (HDPE) calibre 40 (1.0 mm) y sistema de drenaje.',
+                'imagen' => 'estanque-platina.jpeg',
                 'orden' => 1,
                 'activo' => true,
             ]
@@ -169,6 +169,168 @@ class CatalogoOficialSeeder extends Seeder
             ['diametro' => 15.00, 'capacidad' => 212050],
             ['diametro' => 16.00, 'capacidad' => 241250],
         ]);
+
+        // =====================================================================
+        // 3. EQUIPOS DE AIREACIÓN Y BOMBEO - Visible en Home (#3)
+        // =====================================================================
+        $catAireacion = Categoria::updateOrCreate(
+            ['slug' => 'equipos-de-aireacion-y-bombeo'],
+            [
+                'nombre' => 'Equipos de Aireación y Bombeo',
+                'descripcion' => 'Tecnología de oxigenación y recirculación de agua para cultivos acuícolas intensivos y estanques de alto rendimiento.',
+                'imagen' => 'aireador-mega-venturi.webp',
+                'orden' => 3,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'aireador-mini-splash-90w-y-450w'],
+            [
+                'categoria_id' => $catAireacion->id,
+                'nombre' => 'Aireador Mini Splash (90W y 450W)',
+                'descripcion' => 'Aireador superficial flotante de bajo consumo energético, ideal para estanques circulares, geomembranas y cultivos de alevinos o engorde.',
+                'imagen' => 'aireador-mini-splash.jpg',
+                'orden' => 1,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'aireador-mega-venturi'],
+            [
+                'categoria_id' => $catAireacion->id,
+                'nombre' => 'Aireador Mega Venturi',
+                'descripcion' => 'Sistema inyector de aire sumergible de alto flujo por efecto Venturi. Promueve la oxigenación profunda y la circulación constante de la columna de agua.',
+                'imagen' => 'aireador-mega-venturi.webp',
+                'orden' => 2,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'soplador-de-diafragma'],
+            [
+                'categoria_id' => $catAireacion->id,
+                'nombre' => 'Soplador de Diafragma (Compresor Electromagnético)',
+                'descripcion' => 'Bomba de aire electromagnética libre de aceite para difusión continua mediante mangueras microperforadas o piedras difusoras en sistemas acuícolas.',
+                'imagen' => 'soplador-diafragma.webp',
+                'orden' => 3,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'bomba-de-frecuencia-variable'],
+            [
+                'categoria_id' => $catAireacion->id,
+                'nombre' => 'Bomba de Frecuencia Variable ECO',
+                'descripcion' => 'Bomba sumergible y de uso externo con control electrónico de caudal para ahorro energético en sistemas de recirculación acuícola (RAS) y filtración.',
+                'imagen' => 'bomba-frecuencia-variable.webp',
+                'orden' => 4,
+                'activo' => true,
+            ]
+        );
+
+        // =====================================================================
+        // 4. GEOMEMBRANAS E IMPERMEABILIZACIÓN - Visible en Home (#4)
+        // =====================================================================
+        $catGeomembranas = Categoria::updateOrCreate(
+            ['slug' => 'geomembranas-e-impermeabilizacion'],
+            [
+                'nombre' => 'Geomembranas e Impermeabilización',
+                'descripcion' => 'Fabricación, termosellado e instalación en sitio de geomembranas HDPE, LDPE y PVC para reservorios, lagos en tierra, tanques de concreto y paisajismo.',
+                'imagen' => 'impermeabilizacion-lago-tierra.jpeg',
+                'orden' => 4,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'geomembrana-ldpe-azul'],
+            [
+                'categoria_id' => $catGeomembranas->id,
+                'nombre' => 'Geomembrana LDPE Azul',
+                'descripcion' => 'Lámina flexible de polietileno de baja densidad (LDPE) termosellada a la medida, resistente a rayos UV y diseñada para almacenamiento hídrico y acuicultura.',
+                'imagen' => 'geomembrana-ldpe-azul.jpeg',
+                'orden' => 1,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'impermeabilizacion-de-lagos-en-tierra'],
+            [
+                'categoria_id' => $catGeomembranas->id,
+                'nombre' => 'Impermeabilización de Lagos y Reservorios en Tierra',
+                'descripcion' => 'Revestimiento integral de excavaciones y reservorios agrícolas o piscícolas con geomembrana de alta densidad para eliminar pérdidas por filtración.',
+                'imagen' => 'impermeabilizacion-lago-tierra.jpeg',
+                'orden' => 2,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'impermeabilizacion-de-estanques-en-cemento'],
+            [
+                'categoria_id' => $catGeomembranas->id,
+                'nombre' => 'Impermeabilización de Estanques en Concreto',
+                'descripcion' => 'Recuperación e impermeabilización mediante termosellado profesional de tanques y piletas en concreto con fisuras o desgaste estructural.',
+                'imagen' => 'impermeabilizacion-estanque-cemento.jpeg',
+                'orden' => 3,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'lagos-ornamentales-y-paisajismo'],
+            [
+                'categoria_id' => $catGeomembranas->id,
+                'nombre' => 'Lagos Ornamentales y Paisajismo',
+                'descripcion' => 'Diseño e impermeabilización de lagos recreativos y paisajísticos combinando geomembrana de alta resistencia con acabados naturales en piedra.',
+                'imagen' => 'lago-paisajismo.jpeg',
+                'orden' => 4,
+                'activo' => true,
+            ]
+        );
+
+        // =====================================================================
+        // 5. ENERGÍA SOLAR FOTOVOLTAICA - Catálogo y Nosotros (#5)
+        // =====================================================================
+        $catSolar = Categoria::updateOrCreate(
+            ['slug' => 'energia-solar-fotovoltaica'],
+            [
+                'nombre' => 'Energía Solar Fotovoltaica',
+                'descripcion' => 'Diseño e instalación de sistemas solares autónomos e híbridos para reducir costos eléctricos en granjas acuícolas, bombeo y fincas rurales.',
+                'imagen' => 'sistemas-solares.jpeg',
+                'orden' => 5,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'sistemas-solares-fotovoltaicos'],
+            [
+                'categoria_id' => $catSolar->id,
+                'nombre' => 'Sistemas Solares Fotovoltaicos',
+                'descripcion' => 'Montaje de paneles solares con estructura metálica a medida para energizar sistemas de aireación, bombeo hídrico e iluminación rural.',
+                'imagen' => 'sistemas-solares.jpeg',
+                'orden' => 1,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'sistema-solar-hibrido'],
+            [
+                'categoria_id' => $catSolar->id,
+                'nombre' => 'Sistema Solar Híbrido con Respaldo en Batería',
+                'descripcion' => 'Solución integral con inversor híbrido y banco de baterías de litio para garantizar operación continua día y noche ante fallas de la red eléctrica.',
+                'imagen' => 'sistema-solar-hibrido.jpeg',
+                'orden' => 2,
+                'activo' => true,
+            ]
+        );
     }
 
     private function sincronizarMedidas(Producto $producto, array $medidas): void

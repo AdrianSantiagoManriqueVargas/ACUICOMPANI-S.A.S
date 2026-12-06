@@ -30,14 +30,14 @@
                 </a>
             </div>
 
-            <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_36px_rgba(27,48,91,.06)] lg:grid lg:grid-cols-2">
-                {{-- Imagen --}}
-                <div class="relative bg-[#f5f7fa]">
+            <div class="grid gap-6 lg:grid-cols-2 lg:items-start lg:gap-8">
+                {{-- Imagen fija (independiente de la altura de la tabla) --}}
+                <div class="overflow-hidden rounded-lg border border-slate-200 bg-white p-3 shadow-[0_12px_36px_rgba(27,48,91,.06)] lg:sticky lg:top-8">
                     @if ($producto->imagen)
                         <img src="{{ asset('images/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" loading="lazy"
-                            class="h-72 w-full object-cover sm:h-96 lg:h-full">
+                            class="h-72 w-full rounded bg-white object-contain sm:h-96 lg:h-[460px]">
                     @else
-                        <div class="grid h-72 w-full place-items-center sm:h-96 lg:h-full">
+                        <div class="grid h-72 w-full place-items-center rounded bg-[#f5f7fa] sm:h-96 lg:h-[460px]">
                             <div class="p-6 text-center">
                                 <svg aria-hidden="true" class="mx-auto h-12 w-12 text-[#243c78]/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="3" width="18" height="18" rx="2"/>
@@ -51,7 +51,8 @@
                 </div>
 
                 {{-- Especificaciones e Información --}}
-                <div class="p-6 sm:p-9">
+                <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-[0_12px_36px_rgba(27,48,91,.06)] sm:p-9">
+                    {{-- Nombre del producto --}}
                     <p class="text-xs font-bold uppercase tracking-wider text-[#e5322d]">{{ $categoria->nombre }}</p>
                     <h1 class="mt-1 text-2xl font-bold text-[#172443] sm:text-3xl">{{ $producto->nombre }}</h1>
 

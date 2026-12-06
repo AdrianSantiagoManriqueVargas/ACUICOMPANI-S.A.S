@@ -42,12 +42,14 @@
                 <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($categoria->productos as $producto)
                         <a href="{{ route('catalogo.producto', [$categoria->slug, $producto->slug]) }}"
-                           class="group relative block overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_36px_rgba(27,48,91,.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#73a9c7] hover:shadow-[0_18px_42px_rgba(27,48,91,.12)]">
+                           class="group relative flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_12px_36px_rgba(27,48,91,.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#73a9c7] hover:shadow-[0_18px_42px_rgba(27,48,91,.12)]">
                             @if ($producto->imagen)
-                                <img src="{{ asset('images/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" loading="lazy"
-                                     class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                                <div class="aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-white p-3">
+                                    <img src="{{ asset('images/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" loading="lazy"
+                                         class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]">
+                                </div>
                             @else
-                                <div class="grid h-48 w-full place-items-center bg-[#f5f7fa] text-center">
+                                <div class="grid aspect-[4/3] w-full place-items-center border-b border-slate-100 bg-[#f5f7fa] text-center">
                                     <div>
                                         <svg aria-hidden="true" class="mx-auto h-7 w-7 text-[#243c78]/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                             <rect x="3" y="3" width="18" height="18" rx="2"/>
@@ -59,9 +61,9 @@
                                 </div>
                             @endif
 
-                            <div class="p-5">
+                            <div class="flex flex-1 flex-col p-5">
                                 <h2 class="text-base font-bold text-[#172443] group-hover:text-[#20366f]">{{ $producto->nombre }}</h2>
-                                <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.08em] text-[#e5322d]">
+                                <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-bold tracking-[0.08em] text-[#e5322d]">
                                     VER ESPECIFICACIONES <x-arrow-icon class="h-3.5 w-3.5" />
                                 </span>
                             </div>
