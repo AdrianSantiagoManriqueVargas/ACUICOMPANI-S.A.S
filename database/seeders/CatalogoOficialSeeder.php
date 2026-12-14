@@ -19,7 +19,7 @@ class CatalogoOficialSeeder extends Seeder
             [
                 'nombre' => 'Tanques Tipo Australiano (Armotanques)',
                 'descripcion' => 'Soluciones modulares de ingeniería en lámina de acero galvanizado (calibres 14, 16 y 18) con recubrimiento interior en geomembrana de 0.8 mm. Diseñados bajo normas NSR-10 y AWWA D103-97 para almacenamiento de agua y proyectos acuícolas.',
-                'imagen' => 'tanque-1-anillo.jpeg',
+                'imagen' => 'tanque-1-anillo.jpg',
                 'orden' => 1,
                 'activo' => true,
             ]
@@ -31,7 +31,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catArmotanques->id,
                 'nombre' => 'Tanque de Un Anillo sin Techo (Altura: 1.20 m)',
                 'descripcion' => 'Estructura modular en lámina corrugada de acero galvanizado con altura de 1.20 metros. Incluye recubrimiento en geomembrana de alta densidad, tornillería galvanizada y 2 acoples de salida de Ø 2 pulgadas.',
-                'imagen' => 'tanque-1-anillo.jpeg',
+                'imagen' => 'tanque-1-anillo.jpg',
                 'orden' => 1,
                 'activo' => true,
             ]
@@ -64,7 +64,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catArmotanques->id,
                 'nombre' => 'Tanque de Dos Anillos sin Techo (Altura: 2.30 m)',
                 'descripcion' => 'Tanque tipo australiano con 2 anillos superpuestos alcanzando 2.30 metros de altura. Excelente relación costo-volumen por metro cuadrado para almacenamiento de agua cruda o recirculación acuícola.',
-                'imagen' => 'tanque-2-anillos.jpeg',
+                'imagen' => 'tanque-2-anillos.jpg',
                 'orden' => 2,
                 'activo' => true,
             ]
@@ -90,6 +90,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catArmotanques->id,
                 'nombre' => 'Tanque de Tres Anillos sin Techo (Altura: 3.40 m)',
                 'descripcion' => 'Estructura vertical de gran volumen con 3 anillos y 3.40 metros de altura. Diseñado para fincas y proyectos que requieren almacenar cientos de metros cúbicos de agua en áreas compactas.',
+                'imagen' => 'tanque-3-anillos.jpg',
                 'orden' => 3,
                 'activo' => true,
             ]
@@ -113,6 +114,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catArmotanques->id,
                 'nombre' => 'Tanque de Cuatro Anillos sin Techo (Altura: 4.50 m)',
                 'descripcion' => 'Capacidad máxima de almacenamiento con 4 anillos y 4.50 metros de altura. Ingeniería estructural pesada para grandes sistemas de acueducto rural, granjas acuícolas y riego agrícola.',
+                'imagen' => 'tanque-4-anillos.jpg',
                 'orden' => 4,
                 'activo' => true,
             ]
@@ -178,7 +180,7 @@ class CatalogoOficialSeeder extends Seeder
             [
                 'nombre' => 'Equipos de Aireación y Bombeo',
                 'descripcion' => 'Tecnología de oxigenación y recirculación de agua para cultivos acuícolas intensivos y estanques de alto rendimiento.',
-                'imagen' => 'aireador-mega-venturi.webp',
+                'imagen' => 'soplador-diafragma.webp',
                 'orden' => 3,
                 'activo' => true,
             ]
@@ -240,7 +242,7 @@ class CatalogoOficialSeeder extends Seeder
             [
                 'nombre' => 'Geomembranas e Impermeabilización',
                 'descripcion' => 'Fabricación, termosellado e instalación en sitio de geomembranas HDPE, LDPE y PVC para reservorios, lagos en tierra, tanques de concreto y paisajismo.',
-                'imagen' => 'impermeabilizacion-lago-tierra.jpeg',
+                'imagen' => 'impermeabilizacion-lago-tierra.jpg',
                 'orden' => 4,
                 'activo' => true,
             ]
@@ -252,7 +254,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catGeomembranas->id,
                 'nombre' => 'Geomembrana LDPE Azul',
                 'descripcion' => 'Lámina flexible de polietileno de baja densidad (LDPE) termosellada a la medida, resistente a rayos UV y diseñada para almacenamiento hídrico y acuicultura.',
-                'imagen' => 'geomembrana-ldpe-azul.jpeg',
+                'imagen' => 'geomembrana-ldpe-azul.jpg',
                 'orden' => 1,
                 'activo' => true,
             ]
@@ -264,7 +266,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catGeomembranas->id,
                 'nombre' => 'Impermeabilización de Lagos y Reservorios en Tierra',
                 'descripcion' => 'Revestimiento integral de excavaciones y reservorios agrícolas o piscícolas con geomembrana de alta densidad para eliminar pérdidas por filtración.',
-                'imagen' => 'impermeabilizacion-lago-tierra.jpeg',
+                'imagen' => 'impermeabilizacion-lago-tierra.jpg',
                 'orden' => 2,
                 'activo' => true,
             ]
@@ -276,7 +278,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catGeomembranas->id,
                 'nombre' => 'Impermeabilización de Estanques en Concreto',
                 'descripcion' => 'Recuperación e impermeabilización mediante termosellado profesional de tanques y piletas en concreto con fisuras o desgaste estructural.',
-                'imagen' => 'impermeabilizacion-estanque-cemento.jpeg',
+                'imagen' => 'impermeabilizacion-estanque-cemento.jpg',
                 'orden' => 3,
                 'activo' => true,
             ]
@@ -288,7 +290,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catGeomembranas->id,
                 'nombre' => 'Lagos Ornamentales y Paisajismo',
                 'descripcion' => 'Diseño e impermeabilización de lagos recreativos y paisajísticos combinando geomembrana de alta resistencia con acabados naturales en piedra.',
-                'imagen' => 'lago-paisajismo.jpeg',
+                'imagen' => 'lago-paisajismo.jpg',
                 'orden' => 4,
                 'activo' => true,
             ]
@@ -302,7 +304,7 @@ class CatalogoOficialSeeder extends Seeder
             [
                 'nombre' => 'Energía Solar Fotovoltaica',
                 'descripcion' => 'Diseño e instalación de sistemas solares autónomos e híbridos para reducir costos eléctricos en granjas acuícolas, bombeo y fincas rurales.',
-                'imagen' => 'sistemas-solares.jpeg',
+                'imagen' => 'sistemas-solares-fotovoltaicos.jpg',
                 'orden' => 5,
                 'activo' => true,
             ]
@@ -314,7 +316,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catSolar->id,
                 'nombre' => 'Sistemas Solares Fotovoltaicos',
                 'descripcion' => 'Montaje de paneles solares con estructura metálica a medida para energizar sistemas de aireación, bombeo hídrico e iluminación rural.',
-                'imagen' => 'sistemas-solares.jpeg',
+                'imagen' => 'sistemas-solares-fotovoltaicos.jpg',
                 'orden' => 1,
                 'activo' => true,
             ]
@@ -326,7 +328,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catSolar->id,
                 'nombre' => 'Sistema Solar Híbrido con Respaldo en Batería',
                 'descripcion' => 'Solución integral con inversor híbrido y banco de baterías de litio para garantizar operación continua día y noche ante fallas de la red eléctrica.',
-                'imagen' => 'sistema-solar-hibrido.jpeg',
+                'imagen' => 'sistema-solar-hibrido-con-respaldo-en-bateria.jpg',
                 'orden' => 2,
                 'activo' => true,
             ]
