@@ -3,9 +3,7 @@
         
         {{-- Logo --}}
         <a href="{{ route('inicio') }}" class="flex items-center gap-3 shrink-0" aria-label="Acuicompani, inicio">
-            <span class="text-[#e5322d]">
-                <x-fish-mark />
-            </span>
+            <img src="{{ asset('images/logo-acuicompani2.png') }}" alt="Logo Acuicompani" class="h-10 w-auto" />
             <span class="leading-none">
                 <span class="block text-xl font-extrabold tracking-[-0.03em] text-[#243c78] sm:text-[1.6rem]">
                     ACUI<span class="text-[#e5322d]">COMPANI</span> S.A.S

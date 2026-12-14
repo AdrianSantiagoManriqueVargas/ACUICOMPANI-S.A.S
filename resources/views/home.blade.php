@@ -75,7 +75,7 @@
                 @foreach ($soluciones as $index => $solucion)
                     <a href="{{ route('catalogo.show', $solucion->slug) }}"
                        class="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_8px_28px_rgba(27,48,91,.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#73a9c7]">
-                        <div class="relative h-56 overflow-hidden bg-[#f5f7fa]">
+                        <div class="relative h-72 overflow-hidden bg-[#f5f7fa]">
                             @if ($solucion->imagen)
                                 <img src="{{ asset('images/' . $solucion->imagen) }}"
                                     alt="{{ $solucion->nombre }}" loading="lazy"
@@ -91,7 +91,7 @@
                         </div>
                         <div class="flex flex-1 flex-col p-7 sm:p-8">
                             <h3 class="text-xl font-bold text-[#20366f] group-hover:text-[#e5322d] transition-colors">{{ $solucion->nombre }}</h3>
-                            <p class="mt-3 flex-1 text-sm leading-7 text-slate-600">{{ $solucion->descripcion }}</p>
+
                             <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[#e5322d]">
                                 VER PRODUCTOS
                                 <x-arrow-icon />

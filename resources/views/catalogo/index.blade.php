@@ -3,24 +3,6 @@
 @section('title', 'Catálogo | Acuicompani S.A.S')
 
 @section('content')
-    {{-- Portada --}}
-    <section class="relative isolate overflow-hidden bg-[#172443] py-4 sm:py-6">
-        <img src="{{ asset('images/geomembrana-lago-01.jpg') }}" alt="" aria-hidden="true"
-            class="absolute inset-0 h-full w-full object-cover opacity-30">
-        <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,36,67,.55)_0%,rgba(23,36,67,.92)_100%)]"></div>
-
-        <div class="relative mx-auto max-w-[1240px] px-5 sm:px-8">
-            <p class="mb-3 text-[0.68rem] font-semibold tracking-[0.22em] text-[#e5322d]">NUESTRO CATÁLOGO</p>
-
-            <h1 class="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-                Especificaciones técnicas claras, para que elijas sin rodeos
-            </h1>
-
-            <p class="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
-                Diámetro y capacidad exactos de cada tanque y estanque. Si lo que necesitas no está aquí, escríbenos y te cotizamos directo por WhatsApp.
-            </p>
-        </div>
-    </section>
 
     {{-- Categorías --}}
     <section class="bg-[#eef3f6] py-14 sm:py-20">

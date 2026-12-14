@@ -3,6 +3,7 @@
 @section('title', $producto->nombre . ' | Acuicompani S.A.S')
 
 @section('content')
+
     {{-- Breadcrumb --}}
     <section class="border-b border-slate-200 bg-[#f6f8fa] py-5">
         <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
@@ -22,7 +23,7 @@
             {{-- Botón volver táctil --}}
             <div class="mb-6">
                 <a href="{{ route('catalogo.show', $categoria->slug) }}"
-                   class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-[#243c78]">
+                   class="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
