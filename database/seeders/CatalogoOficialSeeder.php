@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Categoria;
 use App\Models\Medida;
 use App\Models\Producto;
+use App\Models\Subcategoria;
 use Illuminate\Database\Seeder;
 
 class CatalogoOficialSeeder extends Seeder
@@ -186,6 +187,31 @@ class CatalogoOficialSeeder extends Seeder
             ]
         );
 
+        $subcategoriaKitMedidas = Subcategoria::updateOrCreate(
+            [
+                'categoria_id' => $catAireacion->id,
+                'slug' => 'kit-de-medidas',
+            ],
+            [
+                'nombre' => 'Kit de Medidas',
+                'orden' => 1,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'kit-api'],
+            [
+                'categoria_id' => $catAireacion->id,
+                'subcategoria_id' => $subcategoriaKitMedidas->id,
+                'nombre' => 'Kit API',
+                'descripcion' => 'Diseñado para medir de forma rápida y precisa los parámetros clave del agua en acuarios y sistemas de piscicultura, ayudando a mantener condiciones óptimas para la salud y el rendimiento de las especies.',
+                'imagen' => 'kit-api.jpg',
+                'orden' => 1,
+                'activo' => true,
+            ]
+        );
+
         Producto::updateOrCreate(
             ['slug' => 'aireador-mini-splash-90w-y-450w'],
             [
@@ -306,6 +332,44 @@ class CatalogoOficialSeeder extends Seeder
                 'descripcion' => 'Diseño e instalación de sistemas solares autónomos e híbridos para reducir costos eléctricos en granjas acuícolas, bombeo y fincas rurales.',
                 'imagen' => 'sistemas-solares-fotovoltaicos.jpg',
                 'orden' => 5,
+                'activo' => true,
+            ]
+        );
+
+        $subcategoriaLuminaria = Subcategoria::updateOrCreate(
+            [
+                'categoria_id' => $catSolar->id,
+                'slug' => 'luminaria-solar',
+            ],
+            [
+                'nombre' => 'Luminaria Solar',
+                'orden' => 3,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'luminaria-solar-tipo-reflector'],
+            [
+                'categoria_id' => $catSolar->id,
+                'subcategoria_id' => $subcategoriaLuminaria->id,
+                'nombre' => 'Luminaria solar tipo reflector',
+                'descripcion' => null,
+                'imagen' => null,
+                'orden' => 1,
+                'activo' => true,
+            ]
+        );
+
+        Producto::updateOrCreate(
+            ['slug' => 'luminaria-solar-tipo-calle-con-pedestal'],
+            [
+                'categoria_id' => $catSolar->id,
+                'subcategoria_id' => $subcategoriaLuminaria->id,
+                'nombre' => 'Luminaria solar tipo calle, con pedestal',
+                'descripcion' => null,
+                'imagen' => null,
+                'orden' => 2,
                 'activo' => true,
             ]
         );
