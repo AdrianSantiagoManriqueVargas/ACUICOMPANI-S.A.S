@@ -52,4 +52,9 @@ class Categoria extends Model
     {
         return $query->where('activo', true)->orderBy('orden');
     }
+
+    public function subcategorias(): HasMany
+{
+    return $this->hasMany(Subcategoria::class);
+}
 }

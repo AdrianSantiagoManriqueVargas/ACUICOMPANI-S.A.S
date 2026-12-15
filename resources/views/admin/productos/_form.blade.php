@@ -27,6 +27,36 @@
                 @enderror
             </div>
 
+            {{-- Subcategoría --}}
+            <div class="mt-5">
+                <label for="subcategoria_id" class="block text-sm font-bold text-[#172443]">
+                    Subcategoría <span class="text-xs font-normal text-slate-400">(opcional)</span>
+                </label>
+                <p class="mt-0.5 text-xs text-slate-500">
+                    Si corresponde, selecciona una subcategoría de la categoría elegida.
+                </p>
+
+                <select id="subcategoria_id" name="subcategoria_id"
+                        class="mt-2 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#243c78] focus:outline-none focus:ring-1 focus:ring-[#243c78]">
+                    <option value="">-- Sin subcategoría --</option>
+
+                    @foreach ($categorias as $categoria)
+                        @foreach ($categoria->subcategorias as $subcategoria)
+                            <option value="{{ $subcategoria->id }}"
+                                    data-categoria-id="{{ $categoria->id }}"
+                                    @selected(old('subcategoria_id', $producto->subcategoria_id ?? null) == $subcategoria->id)>
+                                {{ $subcategoria->nombre }}
+                                {{ !$subcategoria->activo ? '(Inactiva)' : '' }}
+                            </option>
+                        @endforeach
+                    @endforeach
+                </select>
+
+                @error('subcategoria_id')
+                    <p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
             {{-- Nombre --}}
             <div class="mt-5">
                 <label for="nombre" class="block text-sm font-bold text-[#172443]">

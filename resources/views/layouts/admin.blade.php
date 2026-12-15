@@ -69,6 +69,15 @@
                     Categorías
                 </a>
 
+                <a href="{{ route('admin.subcategorias.index') }}"
+                class="inline-flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-xs font-bold transition-colors sm:text-sm
+                        {{ request()->routeIs('admin.subcategorias.*') ? 'bg-[#243c78] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-[#172443]' }}">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    Subcategorías
+                </a>
+
                 <a href="{{ route('admin.productos.index') }}"
                    class="inline-flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-xs font-bold transition-colors sm:text-sm
                           {{ request()->routeIs('admin.productos.*') ? 'bg-[#243c78] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-[#172443]' }}">
@@ -90,5 +99,7 @@
         @endif
         @yield('content')
     </main>
+
+    @stack('scripts')
 </body>
 </html>

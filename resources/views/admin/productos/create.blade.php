@@ -21,3 +21,7 @@
         @include('admin.productos._form')
     </form>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/admin-productos.js') }}"></script>
+@endpush

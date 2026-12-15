@@ -2,9 +2,7 @@
     <div class="relative mx-auto max-w-[1240px] px-5 pt-16 sm:px-8 sm:pt-20">
         <div class="pb-10">
             <a href="{{ route('inicio') }}" class="inline-flex items-center gap-3" aria-label="Acuicompani, volver al inicio">
-                <span class="text-[#e5322d]">
-                    <x-fish-mark />
-                </span>
+                <img src="{{ asset('images/logo-acuicompani2.png') }}" alt="Logo Acuicompani" class="h-13 w-auto" />
                 <span class="text-xl font-extrabold tracking-[-0.02em]">
                     ACUI<span class="text-[#e5322d]">COMPANI</span> S.A.S.
                 </span>

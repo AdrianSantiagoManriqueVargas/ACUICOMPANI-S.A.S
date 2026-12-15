@@ -36,7 +36,7 @@ class ProductoController extends Controller
 
     public function create()
     {
-        $categorias = Categoria::orderBy('nombre')->get();
+        $categorias = Categoria::with(['subcategorias' => fn ($query) => $query->orderBy('orden')])->orderBy('nombre')->get();
 
         return view('admin.productos.create', compact('categorias'));
     }
@@ -58,7 +58,8 @@ class ProductoController extends Controller
 
     public function edit(Producto $producto)
     {
-        $categorias = Categoria::orderBy('nombre')->get();
+        $categorias = Categoria::with(['subcategorias' => fn ($query) => $query->orderBy('orden')])->orderBy('nombre')->get();
+
         $producto->load('medidas');
 
         return view('admin.productos.edit', compact('producto', 'categorias'));

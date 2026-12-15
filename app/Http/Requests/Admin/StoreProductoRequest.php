@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreProductoRequest extends FormRequest
 {
@@ -15,6 +16,7 @@ class StoreProductoRequest extends FormRequest
     {
         return [
             'categoria_id' => ['required', 'exists:categorias,id'],
+            'subcategoria_id' => ['nullable', Rule::exists('subcategorias', 'id')->where('categoria_id', $this->input('categoria_id'))],
             'nombre' => ['required', 'string', 'max:255', 'unique:productos,nombre'],
             'descripcion' => ['nullable', 'string', 'max:2000'],
             'imagen' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
@@ -27,6 +29,7 @@ class StoreProductoRequest extends FormRequest
     {
         return [
             'categoria_id' => 'categoría',
+            'subcategoria_id' => 'subcategoría',
             'nombre' => 'nombre del producto',
             'descripcion' => 'descripción',
             'imagen' => 'imagen',

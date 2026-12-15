@@ -17,6 +17,7 @@ class Producto extends Model
         'imagen',
         'orden',
         'activo',
+        'subcategoria_id',
     ];
 
     protected function casts(): array
@@ -25,6 +26,7 @@ class Producto extends Model
             'activo' => 'boolean',
             'orden' => 'integer',
             'categoria_id' => 'integer',
+            'subcategoria_id' => 'integer',
         ];
     }
 
@@ -51,5 +53,10 @@ class Producto extends Model
     public function scopeActivos($query)
     {
         return $query->where('activo', true)->orderBy('orden');
+    }
+
+    public function subcategoria(): BelongsTo
+    {
+        return $this->belongsTo(Subcategoria::class);
     }
 }
