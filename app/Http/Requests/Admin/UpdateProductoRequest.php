@@ -16,8 +16,7 @@ class UpdateProductoRequest extends FormRequest
     {
         return [
             'categoria_id' => ['required', 'exists:categorias,id'],
-            'subcategoria_id' => ['nullable', Rule::exits('subcategorias', 'id')->where('categoria_id', $this->input('categoria_id'))],
-            'nombre' => [
+            'subcategoria_id' => ['nullable', Rule::exists('subcategorias', 'id')->where('categoria_id', $this->input('categoria_id'))],            'nombre' => [
                 'required', 'string', 'max:255',
                 Rule::unique('productos', 'nombre')->ignore($this->route('producto')),
             ],

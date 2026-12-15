@@ -15,10 +15,19 @@ class CatalogoController extends Controller
 
     public function show(string $slug)
     {
-        // Solo cargamos los productos activos (sin medidas, pues no se muestran aquí)
         $categoria = Categoria::activas()
             ->where('slug', $slug)
-            ->with(['productos' => fn ($query) => $query->activos()])
+            ->with([
+                'productos' => fn ($query) => $query
+                    ->activos()
+                    ->whereNull('subcategoria_id'),
+
+                'subcategorias' => fn ($query) => $query
+                    ->activas()
+                    ->with([
+                        'productos' => fn ($query) => $query->activos(),
+                    ]),
+            ])
             ->firstOrFail();
 
         return view('catalogo.show', compact('categoria'));
