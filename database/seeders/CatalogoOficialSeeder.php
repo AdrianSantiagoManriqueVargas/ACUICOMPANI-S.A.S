@@ -304,7 +304,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catGeomembranas->id,
                 'nombre' => 'Impermeabilización de Estanques en Concreto',
                 'descripcion' => 'Recuperación e impermeabilización mediante termosellado profesional de tanques y piletas en concreto con fisuras o desgaste estructural.',
-                'imagen' => 'impermeabilizacion-estanque-cemento.jpg',
+                'imagen' => 'impermeabilizacion-de-estanques-en-concreto.jpg',
                 'orden' => 3,
                 'activo' => true,
             ]
@@ -316,7 +316,7 @@ class CatalogoOficialSeeder extends Seeder
                 'categoria_id' => $catGeomembranas->id,
                 'nombre' => 'Lagos Ornamentales y Paisajismo',
                 'descripcion' => 'Diseño e impermeabilización de lagos recreativos y paisajísticos combinando geomembrana de alta resistencia con acabados naturales en piedra.',
-                'imagen' => 'lago-paisajismo.jpg',
+                'imagen' => 'lagos-ornamentales-y-paisajismo.jpg',
                 'orden' => 4,
                 'activo' => true,
             ]
@@ -355,7 +355,7 @@ class CatalogoOficialSeeder extends Seeder
                 'subcategoria_id' => $subcategoriaLuminaria->id,
                 'nombre' => 'Luminaria solar tipo reflector',
                 'descripcion' => null,
-                'imagen' => null,
+                'imagen' => 'Luminaria solar tipo reflector.jpeg',
                 'orden' => 1,
                 'activo' => true,
             ]
@@ -368,7 +368,7 @@ class CatalogoOficialSeeder extends Seeder
                 'subcategoria_id' => $subcategoriaLuminaria->id,
                 'nombre' => 'Luminaria solar tipo calle, con pedestal',
                 'descripcion' => null,
-                'imagen' => null,
+                'imagen' => 'Luminaria solar tipo calle, con pedestal.jpeg',
                 'orden' => 2,
                 'activo' => true,
             ]
